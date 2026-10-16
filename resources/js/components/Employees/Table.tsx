@@ -1,14 +1,13 @@
 import { Employees, Salary } from '@/types/types'
-import { CURRENCY } from '../../../lib/assets'
+import { CURRENCY } from '../../lib/assets'
 import { useEmployee } from '@/context/EmployeeContext'
 
 interface Props {
     employees: Employees[]
-    salaries: Salary[]
 }
 
-function Table({ employees, salaries }: Props) {
-    const { setIsOpenState } = useEmployee();
+function Table({ employees }: Props) {
+    const { setIsOpenState, salaries } = useEmployee();
     const tableHead = [
         'S.No', 'Employee ID', 'Employee Name', 'Email', 'Phone', 'Job Title', 'Joining Date', 'Salary', 'Status'
     ]

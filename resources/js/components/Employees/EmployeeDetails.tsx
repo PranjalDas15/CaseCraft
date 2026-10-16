@@ -1,12 +1,13 @@
 
 import { X } from 'lucide-react';
-import { CURRENCY } from '../../../lib/assets';
+import { CURRENCY } from '../../lib/assets';
 import { useEmployee } from '@/context/EmployeeContext';
+import PopUpLayout from '@/layouts/PopUpLayout';
 
-function PopUp() {
+function EmployeeDetails() {
     const { employee, salaries, setIsOpenState } = useEmployee();
-    const closePopUp = () => {
-        setIsOpenState(null);
+    const onUpdate = () => {
+        setIsOpenState('edit employee');
     }
     const dateOfBirth = employee?.date_of_birth
         ? new Date(employee.date_of_birth).toLocaleDateString()
@@ -15,22 +16,18 @@ function PopUp() {
         ? new Date(employee.joining_date).toLocaleDateString()
         : 'N/A'
     const empSalary = salaries?.find((sal) => sal.emp_id === employee?.emp_id);
+
     return (
-        <div className="w-[400px] bg-primary backdrop-blur-md rounded-xl p-4 border border-table-bg-1 dark:border-table-bg-2">
-            <div className='flex justify-end'>
-                <button onClick={closePopUp} className='cursor-pointer'>
-                    <X />
-                </button>
-            </div>
+        <PopUpLayout>
             <div className='space-y-5'>
                 <div className='h-[200px] w-[180px] bg-secondary'>
 
                 </div>
-                <div>
+                <div className='w-[400px] px-2'>
                     <h1 className="text-[40px] font-bold ">
                         {employee?.first_name} {employee?.last_name}
                     </h1>
-                    <p className='translate-x-2 text-[14px]'>{employee?.job_title?.job_title}</p>
+                    <p className='text-[14px]'>{employee?.job_title?.job_title}</p>
                 </div>
 
 
@@ -44,19 +41,23 @@ function PopUp() {
                 <div className='bg-secondary/40 rounded-xl p-2'>
                     <h2 className='border-b font-semibold'>Employment Detals</h2>
                     <p>ID: {employee?.emp_id}</p>
+                    <p>Department: {employee?.job_title?.department?.dept_name}</p>
                     <p>Status: {employee?.emp_status.emp_status}</p>
                     <p>Date of Joining: {joiningDate}</p>
+                    <p>CTC Amount: {CURRENCY} {empSalary?.base_salary?.base_salary}</p>
                     <p>EPF Amount: {CURRENCY} {empSalary?.epf_amount}</p>
                     <p>Insurance Amount: {CURRENCY} {empSalary?.insurance_amount}</p>
                     <p>Salary: {CURRENCY} {empSalary?.final_salary}</p>
                 </div>
 
                 <div>
-
+                    <button onClick={onUpdate} className='px-4 py-2 font-semibold bg-sky-200 hover:bg-sky-300 dark:bg-slate-600 dark:hover:bg-slate-500 rounded-full flex items-center justify-center hover:drop-shadow-lg transition-all transition-setting-1 cursor-pointer'>
+                        Update
+                    </button>
                 </div>
             </div>
-        </div>
+        </PopUpLayout>
     )
 }
 
-export default PopUp
+export default EmployeeDetails

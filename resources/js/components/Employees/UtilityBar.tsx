@@ -1,10 +1,8 @@
+import { useEmployee } from '@/context/EmployeeContext'
 import { Plus, Search } from 'lucide-react'
 
-interface Props {
-    setIsOpenState: React.Dispatch<React.SetStateAction<'detail' | 'add employee' | 'edit employee' | null>>
-}
-
-function UtilityBar({ setIsOpenState }: Props) {
+function UtilityBar() {
+    const { setIsOpenState } = useEmployee()
     return (
         <div className='flex justify-between p-4 bg-secondary rounded-xl'>
             <div className='flex items-center justify-center'>

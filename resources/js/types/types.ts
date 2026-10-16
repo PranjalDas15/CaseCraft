@@ -33,6 +33,8 @@ export interface JobTitle {
     job_desc: string;
     created_at: string | Date;
     updated_at: string | Date;
+
+    department: Department;
 }
 
 

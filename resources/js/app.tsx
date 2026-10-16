@@ -1,11 +1,11 @@
 import { createInertiaApp } from '@inertiajs/react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import MainLayout from './layouts/MainLayout';
 import { ThemeProvider } from './context/ThemeContext';
 
 createInertiaApp({
-    title: (title) => title ? `${title} - Case Craft` : 'Case Craft',
+    title: (title) => (title ? `${title} - Case Craft` : 'Case Craft'),
 
     resolve: async (name) => {
         const pages = import.meta.glob('./pages/**/*.tsx');
@@ -23,11 +23,18 @@ createInertiaApp({
     },
 
     setup({ el, App, props }) {
-        createRoot(el).render(
+        if (!el) return; // <-- Prevents the SSR crash
+
+        const children = (
             <ThemeProvider>
                 <App {...props} />
             </ThemeProvider>
         );
 
+        if (import.meta.env.SSR) {
+            hydrateRoot(el, children);
+        } else {
+            createRoot(el).render(children);
+        }
     },
 });
