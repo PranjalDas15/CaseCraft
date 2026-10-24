@@ -14,8 +14,10 @@ interface EmployeeContextType {
     setEmployee: Dispatch<SetStateAction<Employees | null>>
     salaries: Salary[]
     jobTitles: JobTitle[]
-    isOpenState: 'detail' | 'add employee' | 'edit employee' | null
-    setIsOpenState: Dispatch<SetStateAction<'detail' | 'add employee' | 'edit employee' | null>>
+    isOpenState: 'detail' | 'add employee' | null
+    setIsOpenState: Dispatch<SetStateAction<'detail' | 'add employee' | null>>
+    buttonState: 'update' | 'increment' | null
+    setButtonState: Dispatch<SetStateAction<'update' | 'increment' | null>>
     isOpen: boolean
     setIsOpen: Dispatch<SetStateAction<boolean>>
     base_salaries: BaseSalary[]
@@ -37,12 +39,13 @@ export function EmployeeProvider({
     base_salaries: BaseSalary[]
 }) {
     const [employee, setEmployee] = useState<Employees | null>(null);
-    const [isOpenState, setIsOpenState] = useState<'detail' | 'add employee' | 'edit employee' | null>(null);
+    const [isOpenState, setIsOpenState] = useState<'detail' | 'add employee' | null>(null);
+    const [buttonState, setButtonState] = useState<'update' | 'increment' | null>(null);
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     return (
         <EmployeeContext.Provider
-            value={{ employee, setEmployee, salaries, jobTitles, isOpenState, setIsOpenState, isOpen, setIsOpen, base_salaries }}
+            value={{ employee, setEmployee, salaries, jobTitles, isOpenState, setIsOpenState, buttonState, setButtonState, isOpen, setIsOpen, base_salaries }}
         >
             {children}
         </EmployeeContext.Provider>

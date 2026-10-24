@@ -8,10 +8,11 @@ interface DateProps {
     label: string
     value?: string | Date
     error?: string
+    processing?: boolean
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 
-function Date({ name, id, label, value, error, onChange }: DateProps) {
+function Date({ name, id, label, value, error, processing, onChange }: DateProps) {
     const formattedDate = value
         ? typeof value === 'string'
             ? value.split('T')[0]
@@ -28,6 +29,7 @@ function Date({ name, id, label, value, error, onChange }: DateProps) {
                 value={formattedDate}
                 onChange={onChange}
                 type="date"
+                disabled={processing}
                 name={name}
                 id={id}
                 className="px-2 py-1 rounded-lg h-[40px] w-[300px] bg-input border border-slate-500/50 outline-none"
