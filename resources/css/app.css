@@ -8,23 +8,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --primary: #ffff;
+    --primary: #bae6fd;
     --input: #ffff;
     --table-bg-1: #bae6fd;
     --table-bg-2: #ffff;
+    --normal: var(--color-sky-500);
+    --danger: var(--color-red-500);
     --sidebar: #e2e8f0;
-    --secondary: #bae6fd;
+    --secondary: #ffff;
+    --secondary-hover: #7DD3FC;
+    --text-highlight: var(--color-sky-500);
     --text-primary: #0f172c;
+    --text-secondary: var(--color-slate-500);
 }
 
 .dark {
-    --primary: #000000;
+    --primary: #1E293B;
     --input: #475569;
     --table-bg-1: #0000;
     --table-bg-2: #475569;
+    --normal: var(--color-sky-500);
+    --danger: var(--color-red-500);
     --sidebar: #334155;
-    --secondary: #0f172a;
+    --secondary: #000000;
+    --secondary-hover: #475569;
+    --text-highlight: var(--color-sky-500);
     --text-primary: #f1f5f9;
+    --text-secondary: var(--color-slate-400);
 }
 
 @theme {
@@ -37,9 +47,14 @@
     --color-input: var(--input);
     --color-table-bg-1: var(--table-bg-1);
     --color-table-bg-2: var(--table-bg-2);
+    --color-normal: var(--normal);
+    --color-danger: var(--danger);
     --color-sidebar: var(--sidebar);
     --color-secondary: var(--secondary);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-text-highlight: var(--text-highlight);
     --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
 }
 
 @utility transition-setting-1 {

@@ -2,14 +2,14 @@ import React from 'react'
 import Error from './Error'
 
 interface SelectProps {
-    name: string
-    id: string
+    name?: string
+    id?: string
     value?: string
     options: {
         value: string,
         name: string
     }[]
-    label: string
+    label?: string
     error?: string
     processing?: boolean
     onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void
@@ -24,7 +24,9 @@ function Select({ name, id, options, label, value, error, processing, onChange }
                     <option key={index} value={o.value}>{o.name}</option>
                 ))}
             </select>
-            {error && <Error error={error} />}
+            <div className='h-[20px]'>
+                {error && <Error error={error} />}
+            </div>
         </div>
     )
 }

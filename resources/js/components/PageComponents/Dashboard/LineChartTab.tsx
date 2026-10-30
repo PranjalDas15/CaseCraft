@@ -15,7 +15,7 @@ function LineChartTab() {
         'Page G',
     ];
     return (
-        <div className='flex flex-col h-full items-center row-span-2 col-span-2 p-4 gap-2 bg-secondary text-white rounded-xl'>
+        <div className='w-full h-full flex flex-col items-center row-span-2 col-span-2 p-4 gap-2 bg-secondary text-white rounded-xl'>
             <div className='w-full h-[90%] bg-white dark:bg-slate-100/90 rounded-xl'>
                 <Box sx={{ width: '100%', height: 300 }}>
                     <LineChart

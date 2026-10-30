@@ -13,28 +13,11 @@ use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
-class EmployeeController extends Controller
+class EmployeesController extends Controller
 {
-    public function index()
-    {
-        $employees = Employees::with([
-            'jobTitle.department',
-            'empStatus',
-        ])->get();
-        $salaries = Salaries::with('baseSalary')->get();
-        $base_salaries = BaseSalary::all();
-        $job_title = JobTitle::with('department')->get();
-
-        return Inertia::render('employees/index', [
-            'employees' => $employees,
-            'salaries' => $salaries,
-            'base_salaries' => $base_salaries,
-            'jobTitles' => $job_title,
-        ]);
-    }
-
     private function generateId(
         string $model,
         string $column,
@@ -57,6 +40,58 @@ class EmployeeController extends Controller
         );
     }
 
+    // Show all employees
+    public function index()
+    {
+        $employees = Employees::with([
+            'jobTitle.department',
+            'empStatus',
+        ])->get();
+        $salaries = Salaries::with('baseSalary')->get();
+        $base_salaries = BaseSalary::all();
+        $job_title = JobTitle::with('department')->get();
+
+        return Inertia::render('employees/index', [
+            'employees' => $employees,
+            'salaries' => $salaries,
+            'base_salaries' => $base_salaries,
+            'jobTitles' => $job_title,
+        ]);
+    }
+
+    // Show selected employee
+    public function show(string $emp_id)
+    {
+        $employee = Employees::with([
+            'jobTitle.department',
+            'empStatus',
+        ])
+            ->where('emp_id', $emp_id)
+            ->firstOrFail();
+
+        $salary = Salaries::with('baseSalary')
+            ->where('emp_id', $emp_id)
+            ->first();
+
+        return Inertia::render('employees/[emp_id]/index', [
+            'employee' => $employee,
+            'salary' => $salary,
+        ]);
+    }
+
+    // Go to add_employee route to add an employee
+    public function create()
+    {
+        $base_salaries = BaseSalary::all();
+        $job_title = JobTitle::with('department')->get();
+
+        return Inertia::render('employees/add_employee/index', [
+            'base_salaries' => $base_salaries,
+            'jobTitles' => $job_title,
+        ]);
+    }
+
+    // Add an employee
     public function store(HttpRequest $request)
     {
         $validated = $request->validate([
@@ -160,5 +195,52 @@ class EmployeeController extends Controller
             'Employee, ERP account, and salary created successfully.'
         );
 
+    }
+
+    // Go to update route to update an employee
+    public function edit(string $emp_id)
+    {
+        $employee = Employees::where('emp_id', $emp_id)
+            ->firstOrFail();
+
+        return Inertia::render('employees/[emp_id]/update/index', [
+            'employee' => $employee,
+        ]);
+    }
+
+    // Update an employee
+    public function update(HttpRequest $request, string $emp_id)
+    {
+        $employee = Employees::where('emp_id', $emp_id)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'first_name' => ['sometimes', 'required', 'string', 'max:100'],
+            'last_name' => ['sometimes', 'required', 'string', 'max:100'],
+
+            'email' => [
+                'sometimes',
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('employees', 'email')
+                    ->ignore($employee->emp_id, 'emp_id'),
+            ],
+
+            'phone' => ['sometimes', 'nullable', 'string', 'max:20'],
+            'date_of_birth' => ['sometimes', 'required', 'date'],
+            'job_title_id' => [
+                'sometimes',
+                'required',
+                'exists:job_titles,job_title_id',
+            ],
+            'joining_date' => ['sometimes', 'required', 'date'],
+        ]);
+
+        $employee->update($validated);
+
+        return redirect()
+            ->back()
+            ->with('success', 'Employee details updated successfully.');
     }
 }

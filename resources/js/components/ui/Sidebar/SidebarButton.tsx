@@ -9,7 +9,7 @@ interface Props {
 function SidebarButton({ prop }: Props) {
     return (
         <button
-            className='cursor-pointer w-full py-4'
+            className='cursor-pointer w-full py-2'
             onClick={() => router.visit(prop.href)}>
             {prop.title}
         </button>

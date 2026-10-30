@@ -23,7 +23,7 @@ createInertiaApp({
     },
 
     setup({ el, App, props }) {
-        if (!el) return; // <-- Prevents the SSR crash
+        if (!el) return;
 
         const children = (
             <ThemeProvider>
