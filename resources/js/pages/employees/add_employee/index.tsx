@@ -6,7 +6,7 @@ interface AddEmployeeProps {
     jobTitles: JobTitle[]
 }
 
-function Index({ base_salaries, jobTitles }: AddEmployeeProps) {
+const Index = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
     return (
         <AddEmployee base_salaries={base_salaries} jobTitles={jobTitles} />
     )

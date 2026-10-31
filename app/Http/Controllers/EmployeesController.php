@@ -9,6 +9,7 @@ use App\Models\JobTitle;
 use App\Models\Role;
 use App\Models\Salaries;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -41,12 +42,101 @@ class EmployeesController extends Controller
     }
 
     // Show all employees
-    public function index()
+    public function index(Request $request)
     {
-        $employees = Employees::with([
-            'jobTitle.department',
-            'empStatus',
-        ])->get();
+        if (! $request->has('page')) {
+            return redirect()->to(
+                $request->fullUrlWithQuery(['page' => 1])
+            );
+        }
+
+        $search = $request->input('search');
+
+        // Allowed sorting columns
+        $allowedSorts = [
+            'emp_id',
+            'first_name',
+            'department',
+            'job_title',
+            'joining_date',
+            'status',
+        ];
+
+        $sort = $request->input('sort', 'emp_id');
+        $direction = $request->input('direction', 'asc');
+
+        if (! in_array($sort, $allowedSorts)) {
+            $sort = 'emp_id';
+        }
+
+        if (! in_array($direction, ['asc', 'desc'])) {
+            $direction = 'asc';
+        }
+
+        $employeeModel = new Employees;
+
+        $jobTitleRelation = $employeeModel->jobTitle();
+        $jobTitleModel = $jobTitleRelation->getRelated();
+
+        $departmentRelation = $jobTitleModel->department();
+        $departmentModel = $departmentRelation->getRelated();
+
+        $statusRelation = $employeeModel->empStatus();
+        $statusModel = $statusRelation->getRelated();
+
+        $employeesQuery = Employees::query()
+            ->select('employees.*')
+            ->leftJoin(
+                $jobTitleModel->getTable().' as jt',
+                'jt.'.$jobTitleRelation->getOwnerKeyName(),
+                '=',
+                'employees.'.$jobTitleRelation->getForeignKeyName()
+            )
+            ->leftJoin(
+                $departmentModel->getTable().' as dept',
+                'dept.'.$departmentRelation->getOwnerKeyName(),
+                '=',
+                'jt.'.$departmentRelation->getForeignKeyName()
+            )
+            ->leftJoin(
+                $statusModel->getTable().' as status',
+                'status.'.$statusRelation->getOwnerKeyName(),
+                '=',
+                'employees.'.$statusRelation->getForeignKeyName()
+            )
+            ->with([
+                'jobTitle.department',
+                'empStatus',
+            ]);
+
+        // Search
+        $employeesQuery->when($search, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('employees.emp_id', 'LIKE', "%{$search}%")
+                    ->orWhere('employees.first_name', 'LIKE', "%{$search}%")
+                    ->orWhere('employees.last_name', 'LIKE', "%{$search}%")
+                    ->orWhere('employees.joining_date', 'LIKE', "%{$search}%")
+                    ->orWhere('jt.job_title', 'LIKE', "%{$search}%")
+                    ->orWhere('dept.dept_name', 'LIKE', "%{$search}%")
+                    ->orWhere('status.emp_status', 'LIKE', "%{$search}%");
+            });
+        });
+
+        // Sorting
+        $sortColumns = [
+            'emp_id' => 'employees.emp_id',
+            'first_name' => 'employees.first_name',
+            'department' => 'dept.dept_name',
+            'job_title' => 'jt.job_title',
+            'joining_date' => 'employees.joining_date',
+            'status' => 'status.emp_status',
+        ];
+
+        $employees = $employeesQuery
+            ->orderBy($sortColumns[$sort], $direction)
+            ->paginate(15)
+            ->withQueryString();
+
         $salaries = Salaries::with('baseSalary')->get();
         $base_salaries = BaseSalary::all();
         $job_title = JobTitle::with('department')->get();
@@ -56,6 +146,11 @@ class EmployeesController extends Controller
             'salaries' => $salaries,
             'base_salaries' => $base_salaries,
             'jobTitles' => $job_title,
+            'filters' => [
+                'search' => $search,
+                'sort' => $sort,
+                'direction' => $direction,
+            ],
         ]);
     }
 

@@ -7,11 +7,11 @@ interface EmployeeProps {
     employee: Employees,
     salary: Salary
 }
-function Index({ employee, salary }: EmployeeProps) {
+const Index = ({ employee, salary }: EmployeeProps) => {
     return (
-        <div className='flex flex-col xl:flex-row gap-3'>
+        <div className='flex flex-col xl:flex-row gap-3 h-full overflow-y-auto'>
             <EmployeeDetails employee={employee} />
-            <div className='space-y-3'>
+            <div className='space-y-3 w-full xl:w-1/2'>
                 <SalaryDetails salary={salary} />
                 <DetailButtons employee={employee} />
             </div>

@@ -1,6 +1,9 @@
+import { LucideIcon } from "lucide-react"
+
 export type SidebarContent = {
     title: string
     href: string
+    icon: LucideIcon
 }
 
 export interface BaseSalary {

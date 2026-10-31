@@ -1,24 +1,23 @@
-import ThemeToggler from './ThemeToggler';
 import SidebarButton from './SidebarButton'
 import { usePage } from '@inertiajs/react'
-import Settings from './Settings';
 import Footer from './Footer';
 import { assets } from '@/assets/assets';
+import { Book, ChartNoAxesCombined, LayoutDashboard, Package, Users } from 'lucide-react';
 
-function Sidebar() {
+const Sidebar = () => {
     const { url } = usePage();
 
     const sidebarContent = [
-        { title: "Dashboard", href: "/" },
-        { title: "Inventory", href: "/inventory" },
-        { title: "Employees", href: "/employees" },
-        { title: "Report", href: "/report" },
+        { title: "Dashboard", href: "/", icon: LayoutDashboard },
+        { title: "Inventory", href: "/inventory", icon: Package },
+        { title: "Employees", href: "/employees", icon: Users },
+        { title: "Report", href: "/report", icon: ChartNoAxesCombined },
     ]
 
 
     return (
-        <div className='w-[300px] h-screen p-3'>
-            <div className='w-full h-full rounded-xl bg-secondary text-text-primary space-y-2 shadow-xl'>
+        <div className='hidden lg:block w-[300px] h-screen p-3'>
+            <div className='w-full h-full rounded-xl bg-secondary border border-border text-text-primary space-y-2'>
                 <div className='w-full h-[10%] flex items-center justify-center'>
                     <img src={assets.logo} className='object-contain dark:hidden' />
                     <img src={assets.logo_dark} className='object-contain hidden dark:block' />
@@ -27,12 +26,22 @@ function Sidebar() {
                     {sidebarContent.map((button, index) => (
                         <div
                             key={index}
-                            className={`${button.href === '/'
-                                ? url === '/' ? 'bg-primary' : ''
-                                : url.startsWith(button.href) ? 'bg-primary' : ''
-                                } hover:bg-normal hover:text-white text-center rounded-xl border border-primary`}
+                            className={`rounded-xl text-center border ${button.href === '/'
+                                ? url === '/'
+                                    ? 'bg-normal border-normal'
+                                    : 'border-secondary hover:border-normal hover:bg-normal/30 hover:text-white'
+                                : url.startsWith(button.href)
+                                    ? 'bg-normal border-normal text-white'
+                                    : 'border-secondary hover:border-normal hover:bg-normal/30'
+                                }`}
                         >
-                            <SidebarButton prop={{ title: button.title, href: button.href }} />
+                            <SidebarButton
+                                prop={{
+                                    title: button.title,
+                                    href: button.href,
+                                    icon: button.icon
+                                }}
+                            />
                         </div>
                     ))}
                 </div>

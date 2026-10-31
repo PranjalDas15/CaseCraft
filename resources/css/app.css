@@ -8,14 +8,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --primary: #bae6fd;
-    --input: #ffff;
-    --table-bg-1: #bae6fd;
-    --table-bg-2: #ffff;
-    --normal: var(--color-sky-500);
-    --danger: var(--color-red-500);
-    --sidebar: #e2e8f0;
+    --primary: var(--color-sky-100);
     --secondary: #ffff;
+    --border: var(--color-sky-200);
+    --input: #ffff;
+    --table-primary: var(--color-sky-200);
+    --table-secondary: var(--color-sky-50);
+    --sidebar: #e2e8f0;
     --secondary-hover: #7DD3FC;
     --text-highlight: var(--color-sky-500);
     --text-primary: #0f172c;
@@ -23,17 +22,16 @@
 }
 
 .dark {
-    --primary: #1E293B;
+    --primary: var(--color-slate-950);
+    --secondary: var(--color-slate-900);
+    --border: var(--color-slate-800);
     --input: #475569;
-    --table-bg-1: #0000;
-    --table-bg-2: #475569;
-    --normal: var(--color-sky-500);
-    --danger: var(--color-red-500);
+    --table-primary: var(--color-slate-950);
+    --table-secondary: var(--color-slate-700);
     --sidebar: #334155;
-    --secondary: #000000;
     --secondary-hover: #475569;
     --text-highlight: var(--color-sky-500);
-    --text-primary: #f1f5f9;
+    --text-primary: var(--color-slate-100);
     --text-secondary: var(--color-slate-400);
 }
 
@@ -44,13 +42,15 @@
         'Noto Color Emoji';
 
     --color-primary: var(--primary);
-    --color-input: var(--input);
-    --color-table-bg-1: var(--table-bg-1);
-    --color-table-bg-2: var(--table-bg-2);
-    --color-normal: var(--normal);
-    --color-danger: var(--danger);
-    --color-sidebar: var(--sidebar);
     --color-secondary: var(--secondary);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-table-primary: var(--table-primary);
+    --color-table-secondary: var(--table-secondary);
+    --color-normal: #2563EB;
+    --color-success: #1ce222;
+    --color-danger: #eb2525;
+    --color-sidebar: var(--sidebar);
     --color-secondary-hover: var(--secondary-hover);
     --color-text-highlight: var(--text-highlight);
     --color-text-primary: var(--text-primary);

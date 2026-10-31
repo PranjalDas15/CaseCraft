@@ -6,6 +6,8 @@ import Select from '../../ui/FormComponents/Select'
 import { useForm } from '@inertiajs/react'
 import { toast } from 'react-toastify'
 import Button from '@/components/ui/Button'
+import { UserPlus2 } from 'lucide-react'
+import { CURRENCY } from '@/lib/assets'
 
 interface AddEmployeeProps {
     base_salaries: BaseSalary[]
@@ -28,7 +30,7 @@ const AddEmployee = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
         final_salary: "",
     }
     );
-    // constants
+
     const BASE_SALARY = Number(base_salaries.find((bs) => bs.job_title_id === data.job_title_id)?.base_salary);
     const OPTIONS = jobTitles.map((job) => ({
         value: job.job_title_id,
@@ -95,7 +97,7 @@ const AddEmployee = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
     ];
 
     return (
-        <div className='flex flex-col w-fit h-full'>
+        <div className='flex flex-col w-full h-full gap-3'>
             <form onSubmit={handleSubmit} className='relative grid grid-cols-1 md:grid-cols-2 w-full gap-3'>
                 <div className='grid grid-cols-2 gap-3 p-4 rounded-xl bg-secondary'>
                     <h2 className='col-span-2 text-[18px] font-semibold'>Personal Details</h2>
@@ -118,10 +120,10 @@ const AddEmployee = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
                         {SALARY_TABS.map((tab) => (
                             <div
                                 key={tab.label}
-                                className='p-3 bg-primary w-full rounded-xl'
+                                className='p-3 bg-primary/20 w-full rounded-xl border border-border'
                             >
                                 <h3 className='text-[25px] font-bold'>
-                                    {tab.value}
+                                    {CURRENCY} {tab.value}
                                 </h3>
                                 <p className='text-[12px]'>{tab.label}</p>
                             </div>
@@ -129,7 +131,7 @@ const AddEmployee = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
                     </div>
                 </div>
                 <div className='bg-secondary p-4 rounded-xl'>
-                    <Button label='Add Employee' type='submit' />
+                    <Button processing={processing} label='Add Employee' type='submit' icon={UserPlus2} color='bg-normal/10 hover:bg-normal border border-normal/20 hover:border-normal text-normal hover:text-white' width='w-fit' />
                 </div>
             </form>
         </div>

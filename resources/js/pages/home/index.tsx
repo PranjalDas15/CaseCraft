@@ -5,7 +5,7 @@ import Table from '@/components/PageComponents/Dashboard/Table'
 import { Employees, Inventory, Product } from '@/types/types'
 
 
-function index({ employees, inventory, products }: { employees: Employees[], inventory: Inventory[], products: Product[] }) {
+const index = ({ employees, inventory, products }: { employees: Employees[], inventory: Inventory[], products: Product[] }) => {
     const detailTab = [
         { data: "5444", head: "Total Inventory Items" },
         { data: "$4555884", head: "Total Inventory Value" },

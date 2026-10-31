@@ -9,9 +9,10 @@ interface Props {
 function SidebarButton({ prop }: Props) {
     return (
         <button
-            className='cursor-pointer w-full py-2'
+            className='flex items-center justify-start gap-5 cursor-pointer py-2 px-5 w-full'
             onClick={() => router.visit(prop.href)}>
-            {prop.title}
+            <prop.icon size={20} />
+            <p className=''>{prop.title}</p>
         </button>
     )
 }
