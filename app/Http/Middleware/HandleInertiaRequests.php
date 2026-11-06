@@ -37,11 +37,24 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
+
             'auth' => [
-                'user' => $request->user(),
+                'user' => fn () => $request->user()
+                    ? [
+                        'user_id' => $request->user()->user_id,
+                        'username' => $request->user()->username,
+
+                        'employee' => $request->user()->employee
+                            ? [
+                                'first_name' => $request->user()->employee->first_name,
+                                'last_name' => $request->user()->employee->last_name,
+                            ]
+                            : null,
+
+                        'role' => $request->user()->role?->role_name,
+                    ]
+                    : null,
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
 }

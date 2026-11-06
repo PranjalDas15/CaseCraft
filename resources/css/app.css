@@ -7,11 +7,25 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@layer base {
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-box-shadow: 0 0 0 1000px var(--input-bg, #0f172a) inset !important;
+        -webkit-text-fill-color: var(--input-text, #ffffff) !important;
+        caret-color: var(--input-text, #ffffff) !important;
+        transition: background-color 9999s ease-in-out 0s;
+    }
+}
+
 :root {
     --primary: var(--color-sky-100);
     --secondary: #ffff;
     --border: var(--color-sky-200);
-    --input: #ffff;
+    --input-bg: var(--color-sky-50);
+    --input-text: var(--color-slate-900);
     --table-primary: var(--color-sky-200);
     --table-secondary: var(--color-sky-50);
     --sidebar: #e2e8f0;
@@ -25,7 +39,8 @@
     --primary: var(--color-slate-950);
     --secondary: var(--color-slate-900);
     --border: var(--color-slate-800);
-    --input: #475569;
+    --input-bg: var(--color-slate-900);
+    --input-text: var(--color-slate-100);
     --table-primary: var(--color-slate-950);
     --table-secondary: var(--color-slate-700);
     --sidebar: #334155;
@@ -47,8 +62,11 @@
     --color-input: var(--input);
     --color-table-primary: var(--table-primary);
     --color-table-secondary: var(--table-secondary);
-    --color-normal: #2563EB;
+    --color-normal: #3B82F6;
+    --color-normal-hover: #2563EB;
+    --color-normal-clicked: #1D4ED8;
     --color-success: #1ce222;
+    --color-warn: var(--color-yellow-500);
     --color-danger: #eb2525;
     --color-sidebar: var(--sidebar);
     --color-secondary-hover: var(--secondary-hover);

@@ -121,6 +121,7 @@ export interface Inventory {
     updated_at: string | Date;
 
     product: Product;
+    erp_user: ErpUser;
 }
 
 export interface TransactionType {

@@ -28,6 +28,8 @@ return new class extends Migration
             $table->foreign('role_id')
                 ->references('role_id')
                 ->on('roles');
+
+            $table->rememberToken();
         });
     }
 

@@ -35,19 +35,19 @@ const SalaryDetails = ({ salary }: { salary: Salary }) => {
     const textColorClasses = {
         yellow: 'text-yellow-500',
         green: 'text-green-500',
-        red: 'text-red-500',
+        red: 'text-danger',
         blue: 'text-blue-500',
     };
 
     const bgColorClasses = {
         yellow: 'bg-yellow-500/20',
         green: 'bg-green-500/20',
-        red: 'bg-red-500/20',
+        red: 'bg-danger/20',
         blue: 'bg-blue-500/20',
     };
 
     return (
-        <div className='w-full min-w-0 h-fit bg-secondary border border-border rounded-xl flex flex-col items-center gap-4 py-3 p-2 sm:p-4'>
+        <div className='w-full min-w-0 h-[55%] bg-secondary border border-border rounded-xl flex flex-col items-center gap-4 py-3 p-2 sm:p-4'>
 
             <div className='w-full text-center'>
                 <h1 className='text-[25px] font-bold'>Salary Details</h1>

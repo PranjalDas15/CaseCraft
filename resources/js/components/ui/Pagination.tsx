@@ -54,10 +54,10 @@ function Pagination({ links }: Props) {
             type="button"
             disabled={!link.url}
             onClick={() => handleNavigation(link.url)}
-            className={`px-3 py-2 rounded-lg text-sm border border-normal
+            className={`px-3 py-2 rounded-lg text-sm border border-border bg-normal  
                 ${link.active
-                    ? 'bg-primary font-bold'
-                    : 'hover:bg-primary'
+                    ? 'font-bold text-normal bg-transparent border-normal'
+                    : 'hover:bg-normal-hover active:bg-normal-clicked text-white'
                 }
                 ${!link.url
                     ? 'opacity-40 cursor-not-allowed'
@@ -70,7 +70,7 @@ function Pagination({ links }: Props) {
     );
 
     return (
-        <div className="flex items-center gap-1 py-2">
+        <div className="flex items-center justify-end w-full gap-1 py-2">
             {prev && renderButton(prev)}
 
             {pages.map((link, index) => {

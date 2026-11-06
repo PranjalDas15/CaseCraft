@@ -1,7 +1,7 @@
 import { Employees } from '@/types/types';
 import { router } from '@inertiajs/react';
 import { Dot, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
-import Pagination from './Pagination';
+import Pagination from '../../ui/Pagination';
 
 interface PaginationLink {
     url: string | null;
@@ -26,14 +26,14 @@ interface Props {
     direction: 'asc' | 'desc';
 }
 
-function Table({
+const Table = ({
     employees,
     links,
     from,
     search,
     sort,
     direction,
-}: Props) {
+}: Props) => {
 
     const tableHead: {
         label: string;
@@ -73,8 +73,8 @@ function Table({
     };
 
     return (
-        <div className="w-full h-full min-w-0 bg-secondary border border-border rounded-xl p-3 sm:p-4 overflow-auto">
-            <table className="w-full min-w-[1100px] rounded-xl bg-table-primary/50 border-collapse rounded-xl overflow-hidden">
+        <div className="w-full h-fit min-w-0 bg-secondary border border-border rounded-xl p-3 sm:p-4 overflow-auto">
+            <table className="w-full min-w-[1100px] rounded-xl bg-table-primary/50 border-collapse overflow-hidden">
                 <thead className="">
                     <tr className='bg-table-primary'>
                         {tableHead.map((heading) => (
@@ -142,14 +142,11 @@ function Table({
                                 </td>
 
                                 <td className="place-items-center">
-                                    <Dot
-                                        size={40}
-                                        className={
-                                            emp.emp_status?.emp_status === 'Active'
-                                                ? 'text-green-500'
-                                                : 'text-red-500'
-                                        }
-                                    />
+                                    <p className={emp.emp_status?.emp_status === 'Active'
+                                        ? 'text-success'
+                                        : emp.emp_status?.emp_status === 'On Leave'
+                                            ? 'text-warn'
+                                            : 'text-danger'}>{emp.emp_status?.emp_status}</p>
                                 </td>
                             </tr>
                         ))

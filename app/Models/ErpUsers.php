@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class ErpUsers extends Model
+class ErpUsers extends Authenticatable
 {
     protected $table = 'erp_users';
 
@@ -19,10 +19,30 @@ class ErpUsers extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'user_id', 'emp_id', 'username', 'password', 'role_id', 'is_active', 'last_login_at',
+        'user_id',
+        'emp_id',
+        'username',
+        'password',
+        'role_id',
+        'is_active',
+        'last_login_at',
     ];
 
-    // hasMany
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'password' => 'hashed',
+            'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
+        ];
+    }
+
+    // Has Many Relationships
 
     public function inventory(): HasMany
     {
@@ -34,7 +54,7 @@ class ErpUsers extends Model
         return $this->hasMany(InventoryTransactions::class, 'created_by', 'user_id');
     }
 
-    // belongs to
+    // Belongs To Relationships
 
     public function employee(): BelongsTo
     {

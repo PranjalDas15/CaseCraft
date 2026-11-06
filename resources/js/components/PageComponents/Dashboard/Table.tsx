@@ -1,12 +1,12 @@
-import { Employees } from '@/types/types'
+import { Employees, Inventory } from '@/types/types'
 import React from 'react'
 
-const Table = ({ employees }: { employees: Employees[] }) => {
+const Table = ({ employees, inventory }: { employees: Employees[], inventory: Inventory[] }) => {
     return (
-        <div className='row-span-4 col-span-2 bg-secondary'>
-            {employees.map((emp) => (
-                <div key={emp.emp_id}>
-                    <p>{emp.email}</p>
+        <div className='col-span-1 row-span-5 bg-secondary border border-border rounded-xl'>
+            {inventory.map((inv) => (
+                <div key={inv.inventory_id}>
+                    <p>{inv.product.selling_price}</p>
                 </div>
             ))}
         </div>

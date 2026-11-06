@@ -3,11 +3,12 @@ import React, { SelectHTMLAttributes, useEffect } from 'react'
 import Input from '../../ui/FormComponents/Input'
 import Date from '../../ui/FormComponents/Date'
 import Select from '../../ui/FormComponents/Select'
-import { useForm } from '@inertiajs/react'
+import { router, useForm } from '@inertiajs/react'
 import { toast } from 'react-toastify'
 import Button from '@/components/ui/Button'
-import { UserPlus2 } from 'lucide-react'
+import { BadgeIndianRupee, BriefcaseBusiness, CalendarCheck, CalendarClock, CalendarDays, Coins, Layers, Mail, Phone, ShieldCheck, Umbrella, User, UserPlus2, UserRound, Wallet, X } from 'lucide-react'
 import { CURRENCY } from '@/lib/assets'
+import FormHeading from '@/components/ui/FormComponents/FormHeading'
 
 interface AddEmployeeProps {
     base_salaries: BaseSalary[]
@@ -81,57 +82,81 @@ const AddEmployee = ({ base_salaries, jobTitles }: AddEmployeeProps) => {
         {
             label: 'CTC Amount',
             value: BASE_SALARY ? BASE_SALARY : 0,
+            icon: BadgeIndianRupee,
+            text_color: 'text-normal',
+            bg_color: 'bg-normal/20 border-normal/50'
         },
         {
             label: 'EPF Amount',
             value: Number(data.epf_amount) || 0,
+            icon: ShieldCheck,
+            text_color: 'text-success',
+            bg_color: 'bg-success/20 border-success/50'
         },
         {
             label: 'Insurance Amount',
             value: Number(data.insurance_amount) || 0,
+            icon: Umbrella,
+            text_color: 'text-purple-500',
+            bg_color: 'bg-purple-500/20 border-purple-500/50'
         },
         {
             label: 'In-hand Salary',
             value: Number(data.final_salary) || 0,
+            icon: Wallet,
+            text_color: 'text-warn',
+            bg_color: 'bg-warn/20 border-warn/50'
         },
     ];
 
     return (
         <div className='flex flex-col w-full h-full gap-3'>
-            <form onSubmit={handleSubmit} className='relative grid grid-cols-1 md:grid-cols-2 w-full gap-3'>
-                <div className='grid grid-cols-2 gap-3 p-4 rounded-xl bg-secondary'>
-                    <h2 className='col-span-2 text-[18px] font-semibold'>Personal Details</h2>
-                    <Input label='First Name' placeholder='Enter First Name' name='first_name' id='first_name' value={data?.first_name} onChange={onChangeFunction} error={errors?.first_name} />
-                    <Input label='Last Name' placeholder='Enter Last Name' name='last_name' id='last_name' value={data?.last_name} onChange={onChangeFunction} error={errors?.last_name} />
-                    <Input label='Email' placeholder='Enter valid Email Id' name='email' id='email' value={data?.email} onChange={onChangeFunction} error={errors?.email} />
-                    <Input label='Phone' placeholder='Enter Phone Number' name='phone' id='phone' value={data?.phone} onChange={onChangeFunction} error={errors?.phone} />
-                    <Date label='Date of Birth' name='date_of_birth' id='date_of_birth' value={data?.date_of_birth} onChange={onChangeFunction} error={errors?.date_of_birth} />
-                </div>
-                <div className='grid grid-cols-2 gap-4 p-4 rounded-xl bg-secondary'>
-                    <h2 className='col-span-2 text-[18px] font-semibold'>Salary Details</h2>
-                    <Select label='Job Title' value={data?.job_title_id} name='job_title_id' id='job_title_id' options={OPTIONS} onChange={onChangeFunction} error={errors?.job_title_id} />
-                    <Date label='Date of Joining' name='joining_date' id='joining_date' value={data?.joining_date} onChange={onChangeFunction} error={errors?.joining_date} />
-                    <Date label='Effective from' name='effective_from' id='effective_from' value={data?.effective_from} onChange={onChangeFunction} error={errors?.joining_date} />
-                    <div className='col-span-2 grid grid-cols-4 gap-x-2 text-center'>
-                        <h4 className='text-[12px] font-semibold col-span-4 text-start'>
-                            Salary Structure
-                        </h4>
+            <form onSubmit={handleSubmit} className='w-full h-full relative flex flex-col gap-3'>
+                <div className='flex gap-3'>
+                    <div className='w-full h-full p-4 rounded-xl bg-secondary border border-border space-y-3'>
+                        <FormHeading head='Personal Details' body='Basic information about the employee.' icon={User} />
+                        <div className='grid grid-cols-2 gap-3'>
+                            <Input label='First Name' icon={UserRound} processing={processing} required placeholder='Enter First Name' name='first_name' id='first_name' value={data?.first_name} onChange={onChangeFunction} error={errors?.first_name} />
+                            <Input label='Last Name' icon={UserRound} processing={processing} required placeholder='Enter Last Name' name='last_name' id='last_name' value={data?.last_name} onChange={onChangeFunction} error={errors?.last_name} />
+                            <Input label='Email' icon={Mail} processing={processing} required placeholder='Enter valid Email Id' name='email' id='email' value={data?.email} onChange={onChangeFunction} error={errors?.email} />
+                            <Input label='Phone' icon={Phone} processing={processing} required placeholder='Enter Phone Number' name='phone' id='phone' value={data?.phone} onChange={onChangeFunction} error={errors?.phone} />
+                            <Date label='Date of Birth' icon={CalendarDays} processing={processing} required name='date_of_birth' id='date_of_birth' value={data?.date_of_birth} onChange={onChangeFunction} error={errors?.date_of_birth} />
+                        </div>
+                    </div>
+                    <div className='w-full h-full gap-3 p-4 rounded-xl bg-secondary border border-border space-y-3'>
+                        <FormHeading head='Salary Details' body='Job, joining and salary configuration.' icon={Coins} />
+                        <div className='grid grid-cols-2 gap-3'>
+                            <Select label='Job Title' icon={BriefcaseBusiness} processing={processing} required value={data?.job_title_id} name='job_title_id' id='job_title_id' options={OPTIONS} onChange={onChangeFunction} error={errors?.job_title_id} />
+                            <Date label='Date of Joining' icon={CalendarCheck} processing={processing} required name='joining_date' id='joining_date' value={data?.joining_date} onChange={onChangeFunction} error={errors?.joining_date} />
+                            <Date label='Effective from' icon={CalendarClock} processing={processing} required name='effective_from' id='effective_from' value={data?.effective_from} onChange={onChangeFunction} error={errors?.effective_from} />
+                        </div>
+                        <div className='space-y-3'>
+                            <FormHeading head='Salary Structure' body='Configured compensation details about this employee.' icon={Layers} />
+                            <div className='w-full flex flex-wrap gap-2 text-center'>
+                                {SALARY_TABS.map((tab) => (
+                                    <div
+                                        key={tab.label}
+                                        className={`grow basis-[160px] p-3 ${tab.bg_color} w-full rounded-xl border flex gap-2 items-center`}
+                                    >
 
-                        {SALARY_TABS.map((tab) => (
-                            <div
-                                key={tab.label}
-                                className='p-3 bg-primary/20 w-full rounded-xl border border-border'
-                            >
-                                <h3 className='text-[25px] font-bold'>
-                                    {CURRENCY} {tab.value}
-                                </h3>
-                                <p className='text-[12px]'>{tab.label}</p>
+                                        <div className='h-full'>
+                                            <tab.icon size={30} className={tab.text_color} />
+                                        </div>
+                                        <div>
+                                            <h3 className='text-[25px] font-bold'>
+                                                {CURRENCY} {tab.value}
+                                            </h3>
+                                            <p className='text-[12px]'>{tab.label}</p>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
+                        </div>
                     </div>
                 </div>
-                <div className='bg-secondary p-4 rounded-xl'>
-                    <Button processing={processing} label='Add Employee' type='submit' icon={UserPlus2} color='bg-normal/10 hover:bg-normal border border-normal/20 hover:border-normal text-normal hover:text-white' width='w-fit' />
+                <div className='row-span-1 col-span-2 bg-secondary p-4 rounded-xl  border border-border flex justify-end items-center gap-3'>
+                    <Button label='Cancel' color='bg-normal/20 border border-normal text-text-primary hover:text-white' onClickFunc={() => router.visit('/employees')} icon={X} width='w-fit' />
+                    <Button processing={processing} color='text-white' label='Add Employee' type='submit' icon={UserPlus2} width='w-fit' />
                 </div>
             </form>
         </div>

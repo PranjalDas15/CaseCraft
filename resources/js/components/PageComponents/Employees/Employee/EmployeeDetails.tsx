@@ -32,14 +32,16 @@ const EmployeeDetails = ({ employee }: { employee: Employees }) => {
         },
     ]
     return (
-        <div className='relative w-full xl:w-1/2 h-fit bg-secondary border border-border rounded-xl flex flex-col items-center gap-4 p-2 sm:p-4'>
+        <div className='relative w-full xl:w-1/2 h-[70%] bg-secondary border border-border rounded-xl flex flex-col items-center gap-4 p-2 sm:p-4'>
             <div className={`absolute top-3 left-3 flex items-center border border-border rounded-full px-1 ${employee.emp_status?.emp_status === 'Active' ? 'bg-success/10' : 'bg-danger/10'}`}>
                 <Dot
                     className={`
                         scale-300
                         ${employee.emp_status?.emp_status === 'Active'
                             ? 'text-success'
-                            : 'text-danger'}
+                            : employee.emp_status?.emp_status === 'On Leave'
+                                ? 'text-warn'
+                                : 'text-danger'}
                     `}
                 />
                 <p className='px-2 text-text-secondary text-[14px]'>{employee.emp_status?.emp_status}</p>

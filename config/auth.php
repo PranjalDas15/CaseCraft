@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ErpUsers;
 use App\Models\User;
 
 return [
@@ -64,7 +65,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => ErpUsers::class,
         ],
 
         // 'users' => [

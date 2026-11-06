@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { Plus, Search } from 'lucide-react';
+import { Plus, Search, UserPlus } from 'lucide-react';
 import { router } from '@inertiajs/react';
+import Button from '@/components/ui/Button';
 
 interface Props {
     searchTerm: string;
@@ -29,7 +30,7 @@ function UtilityBar({ searchTerm, onSearchChange }: Props) {
     }, [searchTerm]);
 
     return (
-        <div className="flex justify-between p-4 bg-secondary border border-border rounded-xl">
+        <div className="h-[10%] flex justify-between p-4 bg-secondary border border-border rounded-xl">
             <div className="flex items-center">
                 <input
                     type="text"
@@ -50,14 +51,7 @@ function UtilityBar({ searchTerm, onSearchChange }: Props) {
                 </button>
             </div>
 
-            <button
-                type="button"
-                onClick={() => router.visit('/employees/add_employee')}
-                className="flex justify-center items-center gap-2 px-2 h-[50px] rounded-xl bg-normal text-white font-semibold transition-all transition-setting-1 cursor-pointer"
-            >
-                <Plus size={15} />
-                <p>Add Employee</p>
-            </button>
+            <Button label='Add Employee' icon={UserPlus} color='text-white' onClickFunc={() => router.visit('/employees/add_employee')} />
         </div>
     );
 }

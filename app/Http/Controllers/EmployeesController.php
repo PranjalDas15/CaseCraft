@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\BaseSalary;
 use App\Models\Employees;
+use App\Models\EmploymentStatus;
 use App\Models\ErpUsers;
 use App\Models\JobTitle;
 use App\Models\Role;
@@ -134,7 +135,7 @@ class EmployeesController extends Controller
 
         $employees = $employeesQuery
             ->orderBy($sortColumns[$sort], $direction)
-            ->paginate(15)
+            ->paginate(14)
             ->withQueryString();
 
         $salaries = Salaries::with('baseSalary')->get();
@@ -168,9 +169,12 @@ class EmployeesController extends Controller
             ->where('emp_id', $emp_id)
             ->first();
 
+        $emp_status = EmploymentStatus::all();
+
         return Inertia::render('employees/[emp_id]/index', [
             'employee' => $employee,
             'salary' => $salary,
+            'emp_status' => $emp_status,
         ]);
     }
 
@@ -337,5 +341,47 @@ class EmployeesController extends Controller
         return redirect()
             ->back()
             ->with('success', 'Employee details updated successfully.');
+    }
+
+    // Update employee employment status
+    public function updateStatus(HttpRequest $request, string $emp_id)
+    {
+        $employee = Employees::where('emp_id', $emp_id)
+            ->firstOrFail();
+
+        $statusTable = $employee->empStatus()->getRelated()->getTable();
+
+        $validated = $request->validate([
+            'emp_status_id' => [
+                'required',
+                'string',
+                Rule::exists($statusTable, 'emp_status_id'),
+            ],
+        ]);
+
+        DB::transaction(function () use ($employee, $validated) {
+
+            $statusId = $validated['emp_status_id'];
+
+            $employee->update([
+                'emp_status_id' => $statusId,
+            ]);
+
+            // Deactivate ERP account for employees who have left
+            if (in_array($statusId, ['EMST03', 'EMST04', 'EMST05'], true)) {
+                ErpUsers::where('emp_id', $employee->emp_id)
+                    ->update(['is_active' => false]);
+            }
+
+            // Reactivate ERP account when employee becomes active
+            if ($statusId === 'EMST01') {
+                ErpUsers::where('emp_id', $employee->emp_id)
+                    ->update(['is_active' => true]);
+            }
+        });
+
+        return redirect()
+            ->back()
+            ->with('success', 'Employee status updated successfully.');
     }
 }

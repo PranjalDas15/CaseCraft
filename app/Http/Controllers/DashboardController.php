@@ -11,9 +11,12 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $employees = Employees::all();
+        $employees = Employees::with([
+            'jobTitle.department',
+            'empStatus',
+        ])->get();
         $inventory = Inventory::with('product.phone')->get();
-        $products = Products::all();
+        $products = Products::with(['phone', 'material'])->get();
 
         return Inertia::render('home/index', [
             'employees' => $employees,
