@@ -1,4 +1,4 @@
-import { Employees, EmploymentStatus } from '@/types/types'
+import { Employees, EmploymentStatus } from '@/types/tables'
 import { router } from '@inertiajs/react'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
@@ -6,7 +6,7 @@ import { toast } from 'react-toastify'
 const UpdateStatus = ({ emp_status, employee }: { emp_status: EmploymentStatus[], employee: Employees }) => {
     const [processing, setProcessing] = useState(false)
 
-    const currentStatusId = employee.emp_status?.emp_status_id
+    const currentStatusId = employee.employment?.emp_status_id
 
     const handleStatusUpdate = (status: EmploymentStatus) => {
         if (status.emp_status_id === currentStatusId || processing) {
@@ -22,9 +22,9 @@ const UpdateStatus = ({ emp_status, employee }: { emp_status: EmploymentStatus[]
         setProcessing(true)
 
         router.patch(
-            `/employees/${employee.emp_id}/status`,
+            `/employees/${employee?.emp_id}/status`,
             {
-                emp_status_id: status.emp_status_id,
+                emp_status_id: status?.emp_status_id,
             },
             {
                 preserveScroll: true,

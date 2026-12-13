@@ -1,4 +1,3 @@
-import { Employees, Role } from '@/types/types'
 import { router, usePage } from '@inertiajs/react'
 import { ChevronRight, House } from 'lucide-react'
 

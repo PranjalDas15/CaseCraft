@@ -1,7 +1,6 @@
 import { CURRENCY } from '@/lib/assets';
-import { Employees, Inventory, Product } from '@/types/types';
-import { BrickWall, Coins, Container, Currency, DollarSign, IndianRupee, Package, TrendingUp, Users } from 'lucide-react';
-import React from 'react'
+import { Employees, Inventory, Product } from '@/types/tables';
+import { IndianRupee, Package, TrendingUp, Users } from 'lucide-react';
 
 interface StatsProps {
     inventory: Inventory[]

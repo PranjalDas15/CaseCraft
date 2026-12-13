@@ -1,26 +1,16 @@
 import Table from '@/components/ui/Table';
 import { CURRENCY } from '@/lib/assets';
-import { Inventory } from '@/types/types';
 import { useState } from 'react';
 import { router } from '@inertiajs/react';
 import InventoryUtilityBar from '@/components/PageComponents/Inventory/InventoryUtilityBar';
-
-interface PaginationLink {
-    url: string | null;
-    label: string;
-    active: boolean;
-}
-
-type SortKey =
-    | 'product'
-    | 'cost'
-    | 'quantity'
-    | 'valuation'
-    | 'created_at'
-    | 'created_by'
-    | 'reorder_level';
+import { FilterGroup, InventorySortKey, PaginationLink } from '@/types/types';
+import { Inventory, Material, Phone } from '@/types/tables';
+import UtilityBar from '@/components/ui/UtitlityBar';
+import { PackagePlus } from 'lucide-react';
 
 interface Props {
+    phones: string[];
+    materials: Material[];
     inventory: {
         data: Inventory[];
         links: PaginationLink[];
@@ -33,15 +23,15 @@ interface Props {
     };
 }
 
-const Index = ({ inventory, filters }: Props) => {
+const Index = ({ inventory, filters, phones, materials }: Props) => {
     const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
 
-    const sort = filters.sort as SortKey;
+    const sort = filters.sort as InventorySortKey;
     const direction = filters.direction;
 
     const tableHead: {
         label: string;
-        key: SortKey | null;
+        key: InventorySortKey | null;
     }[] = [
             { label: 'S.No', key: null },
             { label: 'Product', key: 'product' },
@@ -57,7 +47,9 @@ const Index = ({ inventory, filters }: Props) => {
         router.visit(`/inventory/${inventory_id}`);
     };
 
-    const handleSort = (key: SortKey) => {
+    //Sort
+
+    const handleSort = (key: InventorySortKey) => {
         const nextDirection: 'asc' | 'desc' =
             sort === key && direction === 'asc' ? 'desc' : 'asc';
 
@@ -77,13 +69,68 @@ const Index = ({ inventory, filters }: Props) => {
         );
     };
 
+    //Filter
+
+
+    const filterList: FilterGroup[] = [
+        {
+            label: "Brand",
+            key: "brand",
+            type: "checkbox",
+            options: phones.map((brand) => ({
+                label: brand,
+                value: brand,
+            })),
+        },
+        {
+            label: "Stock Status",
+            key: "stock_status",
+            type: "radio",
+            options: [
+                { label: "Healthy Stock", value: "healthy" },
+                { label: "Low Stock", value: "low" },
+                { label: "Out of Stock", value: "out" },
+            ],
+        },
+        {
+            label: "Material",
+            key: "material",
+            type: "checkbox",
+            options: materials.map((mat) =>
+            ({
+                label: mat.material_name,
+                value: mat.material_id
+            })
+            )
+        },
+        {
+            label: "Stock Added Date",
+            key: "created_at",
+            type: "radio",
+            options: [
+                { label: "Today", value: "today" },
+                { label: "Last 7 Days", value: "7_days" },
+                { label: "Last 30 Days", value: "30_days" },
+                { label: "Custom Date Range", value: "custom" },
+            ],
+        },
+    ]
+
     return (
-        <div className="flex flex-col gap-3 h-full w-full">
-            <InventoryUtilityBar />
-            <Table<Inventory, SortKey>
-                employees={inventory.data}
+        <div className="relative flex flex-col gap-3 h-full w-full">
+            <UtilityBar
+                utilityName="Inventory"
+                buttonLabel="Add Stock"
+                buttonIcon={PackagePlus}
+                buttonRoute='/inventory/add_stock'
+                utilityRoute="/inventory"
+                filterList={filterList}
+                onSearchChange={setSearchTerm}
+                searchTerm={searchTerm}
+            />
+            <Table<Inventory, InventorySortKey>
+                data={inventory.data}
                 links={inventory.links}
-                from={inventory.from}
                 search={filters.search ?? ''}
                 sort={sort}
                 direction={direction}

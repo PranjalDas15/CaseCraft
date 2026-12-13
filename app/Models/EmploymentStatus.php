@@ -23,4 +23,13 @@ class EmploymentStatus extends Model
     {
         return $this->hasMany(Employees::class, 'emp_status_id', 'emp_status_id');
     }
+
+    public function statusHistories()
+    {
+        return $this->hasMany(
+            EmployeeStatusHistory::class,
+            'emp_status_id',
+            'emp_status_id'
+        );
+    }
 }

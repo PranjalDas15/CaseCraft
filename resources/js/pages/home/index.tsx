@@ -1,7 +1,7 @@
 import LineChartTab from '@/components/PageComponents/Dashboard/LineChartTab'
 import Table from '@/components/PageComponents/Dashboard/Table'
 import { CURRENCY } from '@/lib/assets'
-import { Employees, Inventory, Product } from '@/types/types'
+import { Employees, Inventory, Product } from '@/types/tables'
 import PieChart from '@/components/PageComponents/Dashboard/PieChart'
 import Stats from '@/components/PageComponents/Dashboard/Stats'
 import StockHealth from '@/components/PageComponents/Dashboard/StockHealth'
@@ -19,7 +19,7 @@ const index = ({ employees, inventory, products }: { employees: Employees[], inv
 
     // Employee per Department
     const employeesPerDept = employees.reduce((acc, emp) => {
-        const dept = emp.job_title?.department?.dept_name ?? 'Unknown';
+        const dept = emp?.employment?.job_title?.department?.dept_name ?? 'Unknown';
 
         acc[dept] = (acc[dept] || 0) + 1;
 

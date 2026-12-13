@@ -1,4 +1,4 @@
-import { Employees, Inventory } from '@/types/types'
+import { Employees, Inventory } from '@/types/tables'
 import React from 'react'
 
 const Table = ({ employees, inventory }: { employees: Employees[], inventory: Inventory[] }) => {

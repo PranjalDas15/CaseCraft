@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('phone_brand', 30);
             $table->string('model_name', 50);
             $table->timestamps();
-});
+        });
     }
 
     /**

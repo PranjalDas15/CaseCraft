@@ -18,7 +18,7 @@ class ProfileController extends Controller
 
         /** @var User $user */
         $user->load([
-            'employee.jobTitle.department',
+            'employee.employment.jobTitle.department',
             'role',
         ]);
 

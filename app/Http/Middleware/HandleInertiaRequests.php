@@ -2,7 +2,14 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\BaseSalary;
+use App\Models\Department;
+use App\Models\EmploymentStatus;
+use App\Models\JobTitle;
+use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -35,6 +42,15 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = Auth::guard('web')->user();
+
+        if ($user instanceof User) {
+            $user->loadMissing([
+                'employee.employment.jobTitle.department',
+                'role',
+            ]);
+        }
+
         return [
             ...parent::share($request),
 
@@ -43,18 +59,32 @@ class HandleInertiaRequests extends Middleware
                     ? [
                         'user_id' => $request->user()->user_id,
                         'username' => $request->user()->username,
+                        'is_active' => $user->is_active,
+                        'last_login_at' => $user->last_login_at,
+                        'role' => $user->role,
+                        'employee' => $user->employee,
+                        'banking' => $user->employee->banking,
+                        'documents' => $user->employee->documents,
+                        'employment' => $user->employee->employment,
+                        'salary' => $user->employee->empSalaries,
+                        'increments' => $user->employee->empSalaries->increments,
 
-                        'employee' => $request->user()->employee
-                            ? [
-                                'first_name' => $request->user()->employee->first_name,
-                                'last_name' => $request->user()->employee->last_name,
-                            ]
-                            : null,
-
-                        'role' => $request->user()->role?->role_name,
                     ]
                     : null,
             ],
+
+            'appData' => fn () => [
+                'departments' => fn () => Department::get(),
+
+                'jobTitles' => fn () => JobTitle::get(),
+
+                'baseSalaries' => fn () => BaseSalary::get(),
+
+                'employeeStatuses' => fn () => EmploymentStatus::get(),
+
+                'roles' => fn () => Role::get(),
+            ],
+
         ];
     }
 }

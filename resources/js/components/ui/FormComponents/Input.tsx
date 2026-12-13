@@ -14,11 +14,12 @@ interface InputProps {
     placeholder?: string
     error?: string
     processing?: boolean
+    className?: string
 }
 
-function Input({ name, id, icon: Icon, type, required, label, placeholder, value, error, processing, onChange }: InputProps) {
+function Input({ name, id, icon: Icon, type, required, label, placeholder, value, error, processing, onChange, className }: InputProps) {
     return (
-        <div className='relative flex flex-col gap-1'>
+        <div className={`${className} w-full h-fit relative flex flex-col gap-1 `}>
             <label htmlFor={id} className='text-[14px] font-semibold flex items-center gap-1'>
                 <p>{label}</p>
                 {required && <Asterisk size={14} className='text-danger' />}
@@ -31,7 +32,8 @@ function Input({ name, id, icon: Icon, type, required, label, placeholder, value
                 id={id}
                 placeholder={placeholder}
                 className={`${error ? 'bg-danger/20 border-danger/20' : 'bg-input-bg border-border'} 
-                    pl-12 px-2 py-1 
+                    ${processing && 'opacity-60 cursor-not-allowed'}
+                    pl-12 px-2 py-1
                     rounded-xl 
                     h-[50px] 
                     border-2
@@ -39,9 +41,9 @@ function Input({ name, id, icon: Icon, type, required, label, placeholder, value
                     outline-none
                     focus:border-normal/50`} />
             <div className='absolute top-1/2 -translate-y-1/2 left-4'>
-                <Icon size={20} />
+                <Icon size={20} className={`${processing && 'opacity-60 pointer-events-none'} ${value ? 'text-normal' : error ? 'text-danger' : 'text-text-primary'}`} />
             </div>
-            <div className='h-[20px]'>
+            <div className='min-h-[20px]'>
                 {error && <Error error={error} />}
             </div>
         </div>

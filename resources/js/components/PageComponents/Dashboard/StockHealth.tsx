@@ -1,5 +1,5 @@
-import { Inventory } from '@/types/types';
-import { AlertTriangle, CheckCircle2, XCircle, Package } from 'lucide-react';
+import { Inventory } from '@/types/tables';
+import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 
 interface StockHealthProps {
     inventory: Inventory[];

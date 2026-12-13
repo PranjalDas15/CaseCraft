@@ -21,10 +21,19 @@ class Salaries extends Model
         'salary_id',
         'emp_id',
         'bs_id',
+        'ctc_amount',
         'epf_amount',
         'insurance_amount',
         'final_salary',
         'effective_from',
+    ];
+
+    protected $casts = [
+        'ctc_amount' => 'decimal:2',
+        'epf_amount' => 'decimal:2',
+        'insurance_amount' => 'decimal:2',
+        'final_salary' => 'decimal:2',
+        'effective_from' => 'date',
     ];
 
     public function employee(): BelongsTo
@@ -35,5 +44,11 @@ class Salaries extends Model
     public function baseSalary(): BelongsTo
     {
         return $this->belongsTo(BaseSalary::class, 'bs_id', 'bs_id');
+    }
+
+    public function increments()
+    {
+        return $this->hasMany(SalaryIncrement::class, 'salary_id', 'salary_id')
+            ->orderByDesc('effective_from');
     }
 }

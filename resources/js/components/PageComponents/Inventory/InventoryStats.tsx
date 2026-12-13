@@ -1,4 +1,4 @@
-import { Inventory } from '@/types/types'
+import { Inventory } from '@/types/tables'
 import React from 'react'
 
 interface InvStatsProps {

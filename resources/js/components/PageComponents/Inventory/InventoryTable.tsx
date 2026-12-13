@@ -1,5 +1,5 @@
 import { CURRENCY } from '@/lib/assets'
-import { Inventory } from '@/types/types'
+import { Inventory } from '@/types/tables'
 
 interface InvTableProps {
     inventory: Inventory[]

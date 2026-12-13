@@ -12,8 +12,8 @@ class DashboardController extends Controller
     public function index()
     {
         $employees = Employees::with([
-            'jobTitle.department',
-            'empStatus',
+            'employment.jobTitle.department',
+            'employment.empStatus',
         ])->get();
         $inventory = Inventory::with('product.phone')->get();
         $products = Products::with(['phone', 'material'])->get();

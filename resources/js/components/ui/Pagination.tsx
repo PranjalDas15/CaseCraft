@@ -48,18 +48,20 @@ function Pagination({ links }: Props) {
         }
     };
 
-    const renderButton = (link: PaginationLink) => (
+    const renderButton = (link: PaginationLink, isPage: boolean = false) => (
         <button
             key={link.label}
             type="button"
             disabled={!link.url}
             onClick={() => handleNavigation(link.url)}
-            className={`px-3 py-2 rounded-lg text-sm border border-border bg-normal  
-                ${link.active
-                    ? 'font-bold text-normal bg-transparent border-normal'
-                    : 'hover:bg-normal-hover active:bg-normal-clicked text-white'
+            className={`px-3 py-2 rounded-lg text-sm border border-border
+            ${isPage
+                    ? link.active
+                        ? 'font-bold text-white bg-normal border-normal'
+                        : 'bg-transparent hover:bg-normal/10'
+                    : 'bg-normal text-white hover:bg-normal-clicked'
                 }
-                ${!link.url
+            ${!link.url
                     ? 'opacity-40 cursor-not-allowed'
                     : 'cursor-pointer'
                 }`}
@@ -86,7 +88,7 @@ function Pagination({ links }: Props) {
                                 <span className="px-2">...</span>
                             )}
 
-                        {renderButton(link)}
+                        {renderButton(link, true)}
                     </span>
                 );
             })}

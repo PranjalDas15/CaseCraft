@@ -3,8 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Employees extends Model
 {
@@ -18,18 +18,39 @@ class Employees extends Model
 
     public $timestamps = true;
 
-    protected $fillable = ['emp_id', 'first_name', 'last_name', 'date_of_birth', 'email', 'phone', 'job_title_id', 'joining_date', 'emp_status_id'];
+    protected $fillable = [
+        'emp_id',
+        'emp_image',
+        'first_name',
+        'last_name',
+        'gender',
+        'date_of_birth',
+        'email',
+        'phone',
+        'marital_status',
+        'blood_group',
+        'address',
+        'zip_code',
+        'state',
+        'country',
+    ];
 
-    // foreign Key for Jobtitle
-    public function jobTitle(): BelongsTo
+    // emp id being used as foreign key in the employee_employment table
+    public function employment(): HasOne
     {
-        return $this->belongsTo(JobTitle::class, 'job_title_id', 'job_title_id');
+        return $this->hasOne(EmployeeEmployment::class, 'emp_id', 'emp_id');
     }
 
-    // foreign key for Employment Status
-    public function empStatus(): BelongsTo
+    // emp id being used as foreign key in the employee_documents table
+    public function documents(): HasOne
     {
-        return $this->belongsTo(EmploymentStatus::class, 'emp_status_id', 'emp_status_id');
+        return $this->hasOne(EmployeeDocument::class, 'emp_id', 'emp_id');
+    }
+
+    // emp id being used as foreign key in the employee_banking table
+    public function banking(): HasOne
+    {
+        return $this->hasOne(EmployeeBanking::class, 'emp_id', 'emp_id');
     }
 
     // emp id being used as foreign key in the erpUsers table
@@ -39,8 +60,17 @@ class Employees extends Model
     }
 
     // emp id being used as foreign key in the Salaries table
-    public function empSalaries(): HasMany
+    public function empSalaries(): HasOne
     {
-        return $this->hasMany(Salaries::class, 'emp_id', 'emp_id');
+        return $this->hasOne(Salaries::class, 'emp_id', 'emp_id');
+    }
+
+    public function statusHistories()
+    {
+        return $this->hasMany(
+            EmployeeStatusHistory::class,
+            'emp_id',
+            'emp_id'
+        )->orderByDesc('effective_from');
     }
 }

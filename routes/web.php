@@ -55,6 +55,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/employees/{emp_id}/update', [EmployeesController::class, 'edit'])
         ->name('employees.edit');
 
+    Route::patch('/employees/{emp_id}/update', [EmployeesController::class, 'update'])
+        ->name('employees.update');
+
+    Route::patch('/employees/{emp_id}/update_salary', [EmployeesController::class, 'updateSalary'])
+        ->name('employees.updateSalary');
+
     Route::patch('/employees/{emp_id}/status', [EmployeesController::class, 'updateStatus'])
         ->name('employees.update');
 
@@ -63,11 +69,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Products Routes
     Route::get('/products', [ProductsController::class, 'index']);
+    Route::get('/products/add_product', [ProductsController::class, 'create']);
+    Route::get('/products/{product_id}', [ProductsController::class, 'show']);
 
     // Inventory Routes
     Route::get('/inventory', [InventoryController::class, 'index']);
-    Route::get('/inventory/{inventory_id}', [SuppliersAndPurchasesContoller::class, 'index']);
-    Route::get('/inventory/order', [SuppliersAndPurchasesContoller::class, 'index']);
+    Route::get('/inventory/add_stock', [InventoryController::class, 'create'])
+        ->name('inventory.create');
+    Route::get('/inventory/{inventory_id}', [InventoryController::class, 'show'])
+        ->name('inventory.show');
 
     // Suppliers and Purchases Routes
     Route::get('/suppliers_and_purchases', [SuppliersAndPurchasesContoller::class, 'index']);

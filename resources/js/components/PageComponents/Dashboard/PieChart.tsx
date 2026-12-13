@@ -1,4 +1,3 @@
-import { Inventory, Product } from '@/types/types';
 import {
     Chart as ChartJS,
     ArcElement,

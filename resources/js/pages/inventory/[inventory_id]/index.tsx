@@ -1,8 +1,16 @@
+import { Inventory } from '@/types/tables'
 import React from 'react'
 
-const index = () => {
+interface Props {
+    inventory: Inventory
+}
+
+const index = ({ inventory }: Props) => {
+    console.log("Inventory", inventory)
     return (
-        <div>index</div>
+        <div>
+            <p>{inventory.product_id}</p>
+        </div>
     )
 }
 

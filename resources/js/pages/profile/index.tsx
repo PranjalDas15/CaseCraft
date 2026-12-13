@@ -1,4 +1,4 @@
-import { ErpUser } from '@/types/types';
+import { ErpUser } from '@/types/tables';
 import { Head } from '@inertiajs/react';
 
 interface ProfileProps {
@@ -96,15 +96,15 @@ const index = ({ user }: ProfileProps) => {
                                 />
                                 <ProfileField
                                     label="Joining Date"
-                                    value={String(employee.joining_date)}
+                                    value={String(employee.employment?.emp_start_date)}
                                 />
                                 <ProfileField
                                     label="Job Title"
-                                    value={employee.job_title?.job_title}
+                                    value={employee.employment?.job_title?.job_title}
                                 />
                                 <ProfileField
                                     label="Department"
-                                    value={employee.job_title?.department?.dept_name}
+                                    value={employee.employment?.job_title?.department?.dept_name}
                                 />
                             </div>
                         </div>

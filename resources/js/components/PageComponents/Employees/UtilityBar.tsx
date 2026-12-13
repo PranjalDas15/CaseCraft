@@ -1,14 +1,15 @@
 import { useEffect } from 'react';
-import { Plus, Search, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 import { router } from '@inertiajs/react';
 import Button from '@/components/ui/Button';
+import SearchBox from '@/components/ui/SearchBox';
 
 interface Props {
     searchTerm: string;
     onSearchChange: (value: string) => void;
 }
 
-function UtilityBar({ searchTerm, onSearchChange }: Props) {
+const UtilityBar = ({ searchTerm, onSearchChange }: Props) => {
 
     useEffect(() => {
         const timeout = setTimeout(() => {
@@ -30,27 +31,8 @@ function UtilityBar({ searchTerm, onSearchChange }: Props) {
     }, [searchTerm]);
 
     return (
-        <div className="h-[10%] flex justify-between p-4 bg-secondary border border-border rounded-xl">
-            <div className="flex items-center">
-                <input
-                    type="text"
-                    name="search"
-                    id="search"
-                    value={searchTerm}
-                    onChange={(e) => onSearchChange(e.target.value)}
-                    placeholder="Search by ID, name, department..."
-                    className="bg-primary h-[50px] w-[500px] max-w-full rounded-l-xl outline-none px-4 py-2"
-                />
-
-                <button
-                    type="button"
-                    aria-label="Search employees"
-                    className="place-content-center p-2 size-[50px] rounded-r-xl bg-primary"
-                >
-                    <Search />
-                </button>
-            </div>
-
+        <div className="relaltive h-[10%] flex justify-between p-4 bg-secondary border border-border rounded-xl">
+            <SearchBox searchTerm={searchTerm} placeholder="Search employees..." onSearchChange={onSearchChange} />
             <Button label='Add Employee' icon={UserPlus} color='text-white' onClickFunc={() => router.visit('/employees/add_employee')} />
         </div>
     );

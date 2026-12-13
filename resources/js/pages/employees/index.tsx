@@ -1,22 +1,30 @@
 import { useState } from 'react';
-import { Employees } from '@/types/types';
 import { router } from '@inertiajs/react';
 import UtilityBar from '@/components/PageComponents/Employees/UtilityBar';
 import Table from '@/components/ui/Table';
+import { EmployeesSortKey, PaginationLink } from '@/types/types';
+import { formatDate } from '@/lib/actions/utils';
+import StatusCrumb from '@/components/PageComponents/Employees/Employee/StatusCrumb';
 
-interface PaginationLink {
-    url: string | null;
-    label: string;
-    active: boolean;
+interface Employees {
+    emp_id: string;
+    first_name: string;
+    last_name: string;
+
+    employment?: {
+        emp_start_date: string;
+        job_title?: {
+            job_title: string;
+            department?: {
+                dept_name: string;
+            };
+        };
+        emp_status?: {
+            emp_status: string;
+        };
+    } | null;
 }
 
-type SortKey =
-    | 'emp_id'
-    | 'first_name'
-    | 'department'
-    | 'job_title'
-    | 'joining_date'
-    | 'status';
 
 interface Props {
     employees: {
@@ -34,12 +42,11 @@ interface Props {
 const Index = ({ employees, filters }: Props) => {
     const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
 
-    const sort = filters.sort as SortKey;
+    const sort = filters.sort as EmployeesSortKey;
     const direction = filters.direction;
-
     const tableHead: {
         label: string;
-        key: SortKey | null;
+        key: EmployeesSortKey | null;
     }[] = [
             { label: 'S.No', key: null },
             { label: 'Employee ID', key: 'emp_id' },
@@ -54,7 +61,7 @@ const Index = ({ employees, filters }: Props) => {
         router.visit(`/employees/${emp_id}`);
     };
 
-    const handleSort = (key: SortKey) => {
+    const handleSort = (key: EmployeesSortKey) => {
         const nextDirection =
             sort === key && direction === 'asc' ? 'desc' : 'asc';
 
@@ -81,10 +88,9 @@ const Index = ({ employees, filters }: Props) => {
                 onSearchChange={setSearchTerm}
             />
 
-            <Table<Employees, SortKey>
-                employees={employees.data}
+            <Table<Employees, EmployeesSortKey>
+                data={employees.data}
                 links={employees.links}
-                from={employees.from}
                 search={filters.search ?? ''}
                 sort={sort}
                 direction={direction}
@@ -93,6 +99,7 @@ const Index = ({ employees, filters }: Props) => {
                 onClickFunc={onClickFunc}
                 rowKey={(emp) => emp.emp_id}
                 emptyMessage="No employees found."
+
                 renderRow={(emp, index) => (
                     <>
                         <td className="py-2">
@@ -106,30 +113,25 @@ const Index = ({ employees, filters }: Props) => {
                         </td>
 
                         <td>
-                            {emp.job_title?.department?.dept_name ?? 'N/A'}
+                            {emp.employment?.job_title?.department?.dept_name ?? 'N/A'}
                         </td>
 
                         <td>
-                            {emp.job_title?.job_title ?? 'N/A'}
+                            {emp.employment?.job_title?.job_title ?? 'N/A'}
                         </td>
 
-                        <td>{String(emp.joining_date ?? '')}</td>
+                        <td>
+                            {emp.employment?.emp_start_date
+                                ? formatDate(emp.employment?.emp_start_date)
+                                : 'N/A'}
+                        </td>
 
                         <td className="place-items-center">
-                            <p
-                                className={
-                                    emp.emp_status?.emp_status === 'Active'
-                                        ? 'text-success'
-                                        : emp.emp_status?.emp_status === 'On Leave'
-                                            ? 'text-warn'
-                                            : 'text-danger'
-                                }
-                            >
-                                {emp.emp_status?.emp_status ?? 'N/A'}
-                            </p>
+                            <StatusCrumb status={emp.employment?.emp_status?.emp_status ?? 'Not Provided'} />
                         </td>
                     </>
                 )}
+
             />
         </div>
     );

@@ -1,5 +1,5 @@
 
-import { BaseSalary, Employees, JobTitle, Salary } from '@/types/types'
+import { Employees, Salary, SalaryIncrement } from '@/types/tables'
 import {
     createContext,
     useContext,
@@ -10,14 +10,17 @@ import {
 } from 'react'
 
 interface EmployeeContextType {
-    employee: Employees | null
-    setEmployee: Dispatch<SetStateAction<Employees | null>>
-    isOpenState: 'detail' | 'add employee' | null
-    setIsOpenState: Dispatch<SetStateAction<'detail' | 'add employee' | null>>
-    buttonState: 'update' | 'increment' | null
-    setButtonState: Dispatch<SetStateAction<'update' | 'increment' | null>>
-    isOpen: boolean
-    setIsOpen: Dispatch<SetStateAction<boolean>>
+    employee: Employees
+    setEmployee: Dispatch<SetStateAction<Employees>>
+
+    salary: Salary
+    setSalary: Dispatch<SetStateAction<Salary>>
+}
+
+interface EmployeeProviderProps {
+    children: ReactNode
+    initialEmployee: Employees
+    initialSalary: Salary
 }
 
 const EmployeeContext = createContext<EmployeeContextType | undefined>(
@@ -26,17 +29,20 @@ const EmployeeContext = createContext<EmployeeContextType | undefined>(
 
 export function EmployeeProvider({
     children,
-}: {
-    children: ReactNode
-}) {
-    const [employee, setEmployee] = useState<Employees | null>(null);
-    const [isOpenState, setIsOpenState] = useState<'detail' | 'add employee' | null>(null);
-    const [buttonState, setButtonState] = useState<'update' | 'increment' | null>(null);
-    const [isOpen, setIsOpen] = useState<boolean>(false);
+    initialEmployee,
+    initialSalary
+}: EmployeeProviderProps) {
+    const [employee, setEmployee] = useState<Employees>(initialEmployee);
+    const [salary, setSalary] = useState<Salary>(initialSalary);
 
     return (
         <EmployeeContext.Provider
-            value={{ employee, setEmployee, isOpenState, setIsOpenState, buttonState, setButtonState, isOpen, setIsOpen }}
+            value={{
+                employee,
+                setEmployee,
+                salary,
+                setSalary,
+            }}
         >
             {children}
         </EmployeeContext.Provider>

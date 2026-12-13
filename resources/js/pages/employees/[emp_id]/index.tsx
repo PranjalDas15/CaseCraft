@@ -1,24 +1,16 @@
-import DetailButtons from '@/components/PageComponents/Employees/Employee/DetailButtons'
-import EmployeeDetails from '@/components/PageComponents/Employees/Employee/EmployeeDetails'
-import SalaryDetails from '@/components/PageComponents/Employees/Employee/SalaryDetails'
-import UpdateStatus from '@/components/PageComponents/Employees/Employee/UpdateStatus'
-import { Employees, EmploymentStatus, Salary } from '@/types/types'
+import BriefCard from '@/components/PageComponents/Employees/Employee/BriefCard'
+import Employee from '@/components/PageComponents/Employees/Employee/Employee'
+import EmployeeProfile from '@/components/PageComponents/Employees/Employee/EmployeeProfile'
+import { Employees, Salary, SalaryIncrement } from '@/types/tables'
 
 interface EmployeeProps {
     employee: Employees,
-    salary: Salary,
-    emp_status: EmploymentStatus[]
+    salary: Salary
 }
-const Index = ({ employee, salary, emp_status }: EmployeeProps) => {
+const Index = ({ employee, salary }: EmployeeProps) => {
+
     return (
-        <div className='flex flex-col xl:flex-row gap-3 h-full overflow-y-auto'>
-            <EmployeeDetails employee={employee} />
-            <div className='flex flex-col gap-3 w-full xl:w-[50%] h-[70%]'>
-                <SalaryDetails salary={salary} />
-                <DetailButtons employee={employee} />
-                <UpdateStatus emp_status={emp_status} employee={employee} />
-            </div>
-        </div>
+        <Employee employee={employee} salary={salary} />
     )
 }
 

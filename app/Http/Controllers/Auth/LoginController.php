@@ -30,7 +30,7 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        $user = ErpUsers::with('employee.empStatus')
+        $user = ErpUsers::with('employee.employment.empStatus')
             ->where('username', $credentials['username'])
             ->first();
 
