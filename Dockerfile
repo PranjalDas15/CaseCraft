@@ -60,6 +60,7 @@ RUN composer install \
     --prefer-dist \
     --optimize-autoloader
 
+
 # ==========================================
 # 6. Build frontend assets
 # ==========================================
@@ -102,4 +103,4 @@ RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 EXPOSE 10000
 
-CMD ["apache2-foreground"]
+CMD ["bash", "-c", "php artisan migrate --force && apache2-foreground"]
