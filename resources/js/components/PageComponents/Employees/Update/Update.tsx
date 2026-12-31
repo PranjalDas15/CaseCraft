@@ -30,7 +30,7 @@ const UpdateForms = () => {
     }>().props;
 
     return (
-        <div className='h-full'>
+        <div className='w-full h-full flex flex-col overflow-y-auto  custom-scrollbar'>
             {updateType === 'employee' && <UpdateEmployee />}
             {updateType === 'salary' && <UpdateSalary />}
         </div>

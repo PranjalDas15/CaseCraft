@@ -41,11 +41,6 @@ const Index = ({ phones, materials, products, filters }: Props) => {
             { label: 'Selling Price', key: 'selling_price' }
         ];
 
-
-    const onClickFunc = (product_id: string) => {
-        router.visit(`/products/${product_id}`);
-    };
-
     //Sort
 
     const handleSort = (key: ProductsSortKey) => {
@@ -97,13 +92,13 @@ const Index = ({ phones, materials, products, filters }: Props) => {
         <div className="relative flex flex-col gap-3 h-full w-full overflow-hidden">
             <UtilityBar
                 utilityName="Products"
+                utilityRoute="/products"
                 buttonLabel="Add Product"
                 buttonIcon={PackagePlus}
                 buttonRoute="/products/add_product"
-                utilityRoute="/products"
                 filterList={filterList}
-                onSearchChange={setSearchTerm}
                 searchTerm={searchTerm}
+                onSearchChange={setSearchTerm}
             />
             <Table<Product, ProductsSortKey>
                 data={products.data}
@@ -113,8 +108,6 @@ const Index = ({ phones, materials, products, filters }: Props) => {
                 direction={direction}
                 tableHead={tableHead}
                 handleSort={handleSort}
-                onClickFunc={onClickFunc}
-                rowKey={(item) => item.product_id}
                 emptyMessage="No inventory found."
                 renderRow={(item, index) => {
 

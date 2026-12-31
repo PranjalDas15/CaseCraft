@@ -28,6 +28,7 @@ function Settings() {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, []);
+
     return (
         <div
             ref={settingsRef}

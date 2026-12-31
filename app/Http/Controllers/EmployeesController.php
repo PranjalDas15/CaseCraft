@@ -28,6 +28,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
+use RuntimeException;
 
 class EmployeesController extends Controller
 {
@@ -55,8 +56,8 @@ class EmployeesController extends Controller
 
     private function calculateSalaryBreakdown(float $ctc): array
     {
-        $epfPercentage = 5;
-        $insurancePercentage = 10;
+        $epfPercentage = 10;
+        $insurancePercentage = 5;
 
         $epfAmount = round(($ctc * $epfPercentage) / 100, 2);
         $insuranceAmount = round(($ctc * $insurancePercentage) / 100, 2);
@@ -80,6 +81,48 @@ class EmployeesController extends Controller
         }
 
         return round($bytes / 1024, 2).' KB';
+    }
+
+    private function getFileData(?string $path): array
+    {
+        $emptyData = [
+            'url' => null,
+            'size' => null,
+            'extension' => null,
+            'uploaded_at' => null,
+        ];
+
+        if (! $path) {
+            return $emptyData;
+        }
+
+        try {
+            /** @var FilesystemAdapter $s3 */
+            $s3 = Storage::disk('s3');
+
+            if (! $s3->exists($path)) {
+                return $emptyData;
+            }
+
+            return [
+                'url' => $s3->temporaryUrl(
+                    $path,
+                    now()->addMinutes(15)
+                ),
+                'size' => $this->formatFileSize($s3->size($path)),
+                'extension' => strtoupper(
+                    pathinfo($path, PATHINFO_EXTENSION)
+                ),
+                'uploaded_at' => Carbon::createFromTimestamp(
+                    $s3->lastModified($path)
+                ),
+            ];
+
+        } catch (\Throwable $e) {
+            report($e);
+
+            return $emptyData;
+        }
     }
 
     // Show all employees
@@ -222,6 +265,7 @@ class EmployeesController extends Controller
             'employment.jobTitle.department',
             'employment.empStatus',
             'employment.empType',
+            'employment.manager',
             'documents',
             'banking',
         ])
@@ -231,77 +275,38 @@ class EmployeesController extends Controller
         /** @var FilesystemAdapter $s3 */
         $s3 = Storage::disk('s3');
 
-        // Reusable S3 file metadata helper
-        $getFileMetadata = function (?string $path) use ($s3) {
-            if (! $path || ! $s3->exists($path)) {
-                return [
-                    'size' => null,
-                    'extension' => null,
-                    'uploaded_at' => null,
-                ];
-            }
-
-            return [
-                'size' => $this->formatFileSize($s3->size($path)),
-                'extension' => strtoupper(
-                    pathinfo($path, PATHINFO_EXTENSION)
-                ),
-                'uploaded_at' => Carbon::createFromTimestamp(
-                    $s3->lastModified($path)
-                ),
-            ];
-        };
-
         // Employee profile image
-        $employee->emp_image_url = $employee->emp_image
-            ? $s3->temporaryUrl(
-                $employee->emp_image,
-                now()->addMinutes(15)
-            )
-            : null;
-
-        $profileMetadata = $getFileMetadata($employee->emp_image);
-
-        $employee->emp_image_uploaded_at = $profileMetadata['uploaded_at'];
+        $profile = $this->getFileData($employee->emp_image);
+        $employee->emp_image_url = $profile['url'];
+        $employee->emp_image_uploaded_at = $profile['uploaded_at'];
 
         // Identity proof document
-        $identityPath = $employee->documents?->identification_proof_file;
-
-        $employee->identity_proof_file_url = $identityPath
-            ? $s3->temporaryUrl($identityPath, now()->addMinutes(15))
-            : null;
-
-        $identityMetadata = $getFileMetadata($identityPath);
-
-        $employee->identity_proof_file_size = $identityMetadata['size'];
-        $employee->identity_proof_file_extension = $identityMetadata['extension'];
-        $employee->identity_proof_uploaded_at = $identityMetadata['uploaded_at'];
+        $identity = $this->getFileData(
+            $employee->documents?->identification_proof_file
+        );
+        $employee->identity_proof_file_url = $identity['url'];
+        $employee->identity_proof_file_size = $identity['size'];
+        $employee->identity_proof_file_extension = $identity['extension'];
+        $employee->identity_proof_uploaded_at = $identity['uploaded_at'];
 
         // Address proof document
-        $addressPath = $employee->documents?->address_proof_file;
-
-        $employee->address_proof_file_url = $addressPath
-            ? $s3->temporaryUrl($addressPath, now()->addMinutes(15))
-            : null;
-
-        $addressMetadata = $getFileMetadata($addressPath);
-
-        $employee->address_proof_file_size = $addressMetadata['size'];
-        $employee->address_proof_file_extension = $addressMetadata['extension'];
-        $employee->address_proof_uploaded_at = $addressMetadata['uploaded_at'];
+        $address = $this->getFileData(
+            $employee->documents?->address_proof_file
+        );
+        $employee->address_proof_file_url = $address['url'];
+        $employee->address_proof_file_size = $address['size'];
+        $employee->address_proof_file_extension = $address['extension'];
+        $employee->address_proof_uploaded_at = $address['uploaded_at'];
 
         // PAN card document
-        $panPath = $employee->documents?->pan_card_file;
+        $pan = $this->getFileData(
+            $employee->documents?->pan_card_file
+        );
 
-        $employee->pan_card_file_url = $panPath
-            ? $s3->temporaryUrl($panPath, now()->addMinutes(15))
-            : null;
-
-        $panMetadata = $getFileMetadata($panPath);
-
-        $employee->pan_card_file_size = $panMetadata['size'];
-        $employee->pan_card_file_extension = $panMetadata['extension'];
-        $employee->pan_card_uploaded_at = $panMetadata['uploaded_at'];
+        $employee->pan_card_file_url = $pan['url'];
+        $employee->pan_card_file_size = $pan['size'];
+        $employee->pan_card_file_extension = $pan['extension'];
+        $employee->pan_card_uploaded_at = $pan['uploaded_at'];
 
         // Salary
         $salary = Salaries::with([
@@ -449,7 +454,7 @@ class EmployeesController extends Controller
                         ->storeAs("employees/{$empId}", "profile.{$extension}", 's3');
                 }
                 if (! $empImagePath) {
-                    throw new \RuntimeException('Employee image upload failed.');
+                    throw new RuntimeException('Employee image upload failed.');
                 }
                 if ($request->hasFile('identification_proof_file')) {
                     $file = $request->file('identification_proof_file');
@@ -467,7 +472,7 @@ class EmployeesController extends Controller
                     );
                 }
                 if (! $identityProofPath) {
-                    throw new \RuntimeException('Identification proof upload failed.');
+                    throw new RuntimeException('Identification proof upload failed.');
                 }
                 if ($request->hasFile('address_proof_file')) {
                     $file = $request->file('address_proof_file');
@@ -485,7 +490,7 @@ class EmployeesController extends Controller
                     );
                 }
                 if (! $addressProofPath) {
-                    throw new \RuntimeException('Address proof upload failed.');
+                    throw new RuntimeException('Address proof upload failed.');
                 }
 
                 if ($request->hasFile('pan_card_file')) {
@@ -498,7 +503,7 @@ class EmployeesController extends Controller
                     );
                 }
                 if (! $panCardPath) {
-                    throw new \RuntimeException('PAN Card upload failed.');
+                    throw new RuntimeException('PAN Card upload failed.');
                 }
                 // Create Employees
                 Employees::create([
@@ -564,7 +569,7 @@ class EmployeesController extends Controller
                     ->value('role_id');
 
                 if (! $roleId) {
-                    throw new \RuntimeException(
+                    throw new RuntimeException(
                         'The Employee role does not exist.'
                     );
                 }
@@ -657,6 +662,13 @@ class EmployeesController extends Controller
             ->where('emp_id', $emp_id)
             ->firstOrFail();
 
+        // Profile Picture
+        $profile = $this->getFileData($employee->emp_image);
+        $employee->emp_image_url = $profile['url'];
+        $employee->emp_image_size = $profile['size'];
+        $employee->emp_image_extension = $profile['extension'];
+        $employee->emp_image_uploaded_at = $profile['uploaded_at'];
+
         $salary = Salaries::with([
             'baseSalary',
             'increments.previousJobTitle',
@@ -675,8 +687,6 @@ class EmployeesController extends Controller
             'updateType' => $updateType,
         ]);
     }
-
-    // Update an employee
 
     public function update(Request $request, string $emp_id)
     {
@@ -715,31 +725,42 @@ class EmployeesController extends Controller
             ],
 
             // EMPLOYEE_EMPLOYMENTS TABLE
-            'job_title_id' => [
-                'sometimes', 'required',
-                'exists:job_titles,job_title_id',
-            ],
             'reporting_manager' => [
                 'sometimes', 'nullable',
                 'exists:employees,emp_id',
             ],
             'emp_type_id' => [
                 'sometimes', 'required',
-                'exists:employment_types,emp_type_id',
+                'exists:employment_type,emp_type_id',
             ],
             'work_location' => ['sometimes', 'nullable', 'string', 'max:255'],
 
             'emp_start_date' => ['sometimes', 'required', 'date'],
-            'emp_end_date' => ['sometimes', 'nullable', 'date'],
+            'emp_end_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:emp_start_date'],
 
-            'probation_start_date' => ['sometimes', 'nullable', 'date'],
-            'probation_end_date' => ['sometimes', 'nullable', 'date'],
+            'probation_start_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:emp_start_date'],
+            'probation_end_date' => [
+                'sometimes', 'nullable', 'date',
+                'after_or_equal:probation_start_date',
+            ],
 
-            'notice_start_date' => ['sometimes', 'nullable', 'date'],
-            'notice_end_date' => ['sometimes', 'nullable', 'date'],
+            'leave_start_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:emp_start_date'],
+            'leave_end_date' => [
+                'sometimes', 'nullable', 'date',
+                'after_or_equal:leave_start_date',
+            ],
 
-            'leave_start_date' => ['sometimes', 'nullable', 'date'],
-            'leave_end_date' => ['sometimes', 'nullable', 'date'],
+            'suspension_start_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:emp_start_date'],
+            'suspension_end_date' => [
+                'sometimes', 'nullable', 'date',
+                'after_or_equal:suspension_start_date',
+            ],
+
+            'notice_start_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:emp_start_date'],
+            'notice_end_date' => [
+                'sometimes', 'nullable', 'date',
+                'after_or_equal:notice_start_date',
+            ],
 
             'emp_status_id' => [
                 'sometimes', 'required',
@@ -747,7 +768,7 @@ class EmployeesController extends Controller
             ],
 
             'status_effective_from' => [
-                'sometimes', 'required', 'date',
+                'sometimes', 'nullable', 'date',
             ],
             'status_remarks' => [
                 'sometimes', 'nullable', 'string', 'max:1000',
@@ -825,18 +846,21 @@ class EmployeesController extends Controller
                 // Profile image
                 if ($request->hasFile('emp_image')) {
                     $file = $request->file('emp_image');
-
-                    $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
+                    $extension = $file->extension();
 
                     $path = $file->storeAs(
-                        "employees/{$employee->emp_id}/profile",
-                        $filename,
+                        "employees/{$employee->emp_id}",
+                        "profile.{$extension}",
                         's3'
                     );
 
+                    if (! $path) {
+                        throw new RuntimeException('Employee image upload failed.');
+                    }
+
                     $newFiles[] = $path;
 
-                    if ($employee->emp_image) {
+                    if ($employee->emp_image && $employee->emp_image !== $path) {
                         $oldFiles[] = $employee->emp_image;
                     }
 
@@ -846,13 +870,11 @@ class EmployeesController extends Controller
                 if (! empty($employeeData)) {
                     $employee->update($employeeData);
                 }
-
                 /*
-                 * 2. UPDATE EMPLOYEE_EMPLOYMENTS
-                 */
+                                 * 2. UPDATE EMPLOYEE_EMPLOYMENTS
+                                 */
 
                 $employmentFields = [
-                    'job_title_id',
                     'reporting_manager',
                     'emp_type_id',
                     'work_location',
@@ -860,6 +882,8 @@ class EmployeesController extends Controller
                     'emp_end_date',
                     'probation_start_date',
                     'probation_end_date',
+                    'suspension_start_date',
+                    'suspension_end_date',
                     'notice_start_date',
                     'notice_end_date',
                     'leave_start_date',
@@ -875,22 +899,70 @@ class EmployeesController extends Controller
                 /*
                  * 3. EMPLOYMENT STATUS HISTORY
                  */
-
                 if (array_key_exists('emp_status_id', $validated)) {
-                    $newStatusId = $validated['emp_status_id'];
-                    $oldStatusId = $employment->emp_status_id;
+                    $newStatusId = (string) $validated['emp_status_id'];
+                    $oldStatusId = (string) $employment->emp_status_id;
 
                     if ($newStatusId !== $oldStatusId) {
+                        $oldStatus = EmploymentStatus::where(
+                            'emp_status_id',
+                            $oldStatusId
+                        )->value('emp_status');
 
-                        if (empty($validated['status_effective_from'])) {
+                        $newStatus = EmploymentStatus::where(
+                            'emp_status_id',
+                            $newStatusId
+                        )->value('emp_status');
+
+                        // Enforce the allowed employment-status transitions.
+                        $allowedTransitions = [
+                            'Active' => [
+                                'On Probation',
+                                'On Leave',
+                                'Suspended',
+                                'Notice Period',
+                                'Resigned',
+                                'Terminated',
+                                'Retired',
+                            ],
+                            'On Probation' => ['Active'],
+                            'On Leave' => ['Active'],
+                            'Suspended' => ['Active'],
+                            'Notice Period' => ['Resigned'],
+                            'Resigned' => [],
+                            'Terminated' => [],
+                            'Retired' => [],
+                        ];
+                        if (! in_array($newStatus, $allowedTransitions[$oldStatus] ?? [], true)) {
                             throw ValidationException::withMessages([
-                                'status_effective_from' => 'Please provide the effective date of the status change.',
+                                'emp_status_id' => "Cannot change employment status from {$oldStatus} to {$newStatus}.",
                             ]);
                         }
 
-                        $effectiveFrom = Carbon::parse(
-                            $validated['status_effective_from']
-                        )->startOfDay();
+                        // Active requires a manually entered effective date.
+                        // Notice Period -> Resigned uses the declared notice end date.
+                        $effectiveDate = match ([$oldStatus, $newStatus]) {
+                            ['Notice Period', 'Resigned'] => $validated['notice_end_date']
+                                ?? $employment->notice_end_date,
+
+                            default => match ($newStatus) {
+                                'Active' => $validated['status_effective_from'] ?? null,
+                                'On Probation' => $validated['probation_start_date'] ?? null,
+                                'On Leave' => $validated['leave_start_date'] ?? null,
+                                'Suspended' => $validated['suspension_start_date'] ?? null,
+                                'Notice Period' => $validated['notice_start_date'] ?? null,
+                                'Resigned', 'Terminated', 'Retired' => $validated['emp_end_date'] ?? null,
+                                default => null,
+                            },
+                        };
+
+                        if (empty($effectiveDate)) {
+                            throw ValidationException::withMessages([
+                                'emp_status_id' => 'Please provide the appropriate effective date for the selected employment status.',
+                            ]);
+                        }
+
+                        $effectiveFrom = Carbon::parse($effectiveDate)->startOfDay();
 
                         $previousHistory = EmployeeStatusHistory::where(
                             'emp_id',
@@ -900,7 +972,6 @@ class EmployeesController extends Controller
                             ->lockForUpdate()
                             ->latest('effective_from')
                             ->first();
-
                         if (
                             $previousHistory &&
                             $effectiveFrom->lessThanOrEqualTo(
@@ -908,11 +979,35 @@ class EmployeesController extends Controller
                             )
                         ) {
                             throw ValidationException::withMessages([
-                                'status_effective_from' => 'The effective date must be after the previous status start date.',
+                                'emp_status_id' => 'The effective date must be after the previous status start date.',
                             ]);
                         }
 
-                        // Close previous history
+                        // When moving from a temporary status to Active, shorten
+                        // its declared end-date field to the day before Active begins.
+                        // Do not apply this rule to Notice Period.
+                        if ($newStatus === 'Active' && $oldStatus !== 'Notice Period') {
+                            $previousEndDateField = match ($oldStatus) {
+                                'On Probation' => 'probation_end_date',
+                                'On Leave' => 'leave_end_date',
+                                'Suspended' => 'suspension_end_date',
+                                default => null,
+                            };
+
+                            if (
+                                $previousEndDateField &&
+                                ! empty($employment->{$previousEndDateField})
+                            ) {
+                                $employment->update([
+                                    $previousEndDateField => $effectiveFrom
+                                        ->copy()
+                                        ->subDay()
+                                        ->toDateString(),
+                                ]);
+                            }
+                        }
+
+                        // Close the previous history one day before the new status starts.
                         if ($previousHistory) {
                             $previousHistory->update([
                                 'effective_to' => $effectiveFrom
@@ -922,8 +1017,14 @@ class EmployeesController extends Controller
                             ]);
                         }
 
-                        // Insert new history
+                        $esh_id = $this->generateId(
+                            EmployeeStatusHistory::class,
+                            'esh_id',
+                            'EMSH',
+                            8
+                        );
                         EmployeeStatusHistory::create([
+                            'esh_id' => $esh_id,
                             'emp_id' => $employee->emp_id,
                             'emp_status_id' => $newStatusId,
                             'effective_from' => $effectiveFrom->toDateString(),
@@ -931,7 +1032,7 @@ class EmployeesController extends Controller
                             'remarks' => $validated['status_remarks'] ?? null,
                         ]);
 
-                        // Update current employment status
+                        // Keep the current employment status in sync with the new history.
                         $employment->update([
                             'emp_status_id' => $newStatusId,
                         ]);
@@ -941,7 +1042,6 @@ class EmployeesController extends Controller
                 /*
                  * 4. UPDATE EMPLOYEE_DOCUMENTS
                  */
-
                 $documentFields = [
                     'identification_proof_type',
                     'address_proof_type',

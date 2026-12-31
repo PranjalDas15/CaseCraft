@@ -1,4 +1,4 @@
-import { router, usePage } from '@inertiajs/react'
+import { Link, router, usePage } from '@inertiajs/react'
 import { ChevronRight, House } from 'lucide-react'
 
 interface HeaderProps {
@@ -36,7 +36,7 @@ const Header = () => {
                     disabled={header.length === 0}
                     className={`shrink-0 flex items-center justify-center p-2 rounded-lg transition-colors ${header.length === 0
                         ? 'bg-normal/15 text-normal cursor-default'
-                        : 'text-text-secondary hover:bg-primary hover:text-text-highlight cursor-pointer'
+                        : 'text-text-secondary hover:bg-primary hover:text-normal cursor-pointer'
                         }`}
                 >
                     <House size={19} />
@@ -61,17 +61,17 @@ const Header = () => {
 
                             return (
                                 <div key={index} className='flex items-center gap-2 shrink-0'>
-                                    <button
-                                        type='button'
+                                    <Link
+                                        prefetch
                                         disabled={isCurrentPage}
-                                        onClick={() => router.visit(route)}
+                                        href={route}
                                         className={`text-sm sm:text-base font-semibold whitespace-nowrap transition-colors ${isCurrentPage
                                             ? 'text-text-primary cursor-default'
-                                            : 'text-text-secondary hover:text-text-highlight cursor-pointer'
+                                            : 'text-text-secondary hover:text-normal cursor-pointer'
                                             }`}
                                     >
                                         {head}
-                                    </button>
+                                    </Link>
 
                                     {index !== header.length - 1 && (
                                         <ChevronRight

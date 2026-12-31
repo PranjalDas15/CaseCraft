@@ -64,8 +64,7 @@ const LoginForm = () => {
                 </div>
 
                 {/* Submit */}
-
-                <Button label='Login' processing={processing} color='text-white' width='w-full' type='submit' icon={LogIn} />
+                <Button label='Login' processing={processing} color='normal' width='w-full' type='submit' icon={LogIn} />
             </form>
 
             <div>

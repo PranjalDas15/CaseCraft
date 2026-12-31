@@ -1,4 +1,4 @@
-import { WORK_LOCATION_OPTIONS } from '@/assets/assets'
+import { EPF_PERC, FIN_SAL_PERC, INS_PERC, WORK_LOCATION_OPTIONS } from '@/assets/assets'
 import Date from '@/components/ui/FormComponents/Date'
 import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import Input from '@/components/ui/FormComponents/Input'
@@ -53,21 +53,21 @@ const EmploymentDetails = ({ data, setData, errors, processing, onChange, clearE
         },
         {
             label: 'EPF Amount',
-            value: Number(data.epf_amount) || 0,
+            value: Number(BASE_SALARY * EPF_PERC) || 0,
             icon: ShieldCheck,
             text_color: 'success',
             bg_color: 'success'
         },
         {
             label: 'Insurance Amount',
-            value: Number(data.insurance_amount) || 0,
+            value: Number(BASE_SALARY * INS_PERC) || 0,
             icon: Umbrella,
             text_color: 'violet',
             bg_color: 'violet'
         },
         {
             label: 'In-hand Salary',
-            value: Number(data.final_salary) || 0,
+            value: Number(BASE_SALARY * FIN_SAL_PERC) || 0,
             icon: Wallet,
             text_color: 'warn',
             bg_color: 'warn'

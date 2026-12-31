@@ -5,6 +5,11 @@ import default_profile from '../assets/default_profile.png'
 
 export const assets = { logo, logo_dark, default_profile };
 
+export const CURRENCY = '₹'
+export const EPF_PERC = 0.10
+export const INS_PERC = 0.05
+export const FIN_SAL_PERC = 0.85
+
 // Employee Form Select Option 
 export const GENDER_OPTIONS = [
     { value: 'male', name: "Male" },

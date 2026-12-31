@@ -13,7 +13,7 @@ interface Props {
     utilityName: string;
     searchTerm: string;
     onSearchChange: (value: string) => void;
-    filterList: FilterGroup[];
+    filterList?: FilterGroup[];
     utilityRoute: string;
     buttonLabel: string;
     buttonIcon: LucideIcon;
@@ -100,14 +100,14 @@ const UtilityBar = ({
                     <FilterButton isOpen={isFilterOpen} setIsOpen={setIsFilterOpen} />
                     <FilterPanel
                         isOpen={isFilterOpen}
-                        filterList={filterList}
+                        filterList={filterList ? filterList : []}
                         onApply={handleApplyFilters}
                     />
                 </div>
                 <Button
                     label={buttonLabel}
                     icon={buttonIcon}
-                    color="text-white"
+                    color="normal"
                     onClickFunc={() =>
                         router.visit(buttonRoute)
                     }

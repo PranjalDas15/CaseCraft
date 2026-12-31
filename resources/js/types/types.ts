@@ -1,5 +1,28 @@
 import { LucideIcon } from "lucide-react"
-import { BaseSalary, Department, EmploymentStatus, EmploymentType, JobTitle } from "./tables"
+import { BaseSalary, Department, Employees, EmploymentStatus, EmploymentType, JobTitle, Role, Salary, TransactionType } from "./tables"
+import { PageProps } from '@inertiajs/core';
+
+export interface InertiaProps extends PageProps {
+    auth: {
+        user: {
+            employee: Employees | null;
+            salary: Salary | null;
+            role: Role | null;
+            user_id: string;
+            username: string;
+        } | null;
+    };
+    appData: {
+        departments: Department[]
+        jobTitles: JobTitle[]
+        baseSalaries: BaseSalary[]
+        employeeStatuses: EmploymentStatus[]
+        employementTypes: EmploymentType[]
+        roles: Role[]
+        transaction_types: TransactionType[]
+        employees: Employees[]
+    }
+}
 
 export type SidebarContent = {
     title: string
@@ -33,7 +56,7 @@ export type EmployeesSortKey =
     | 'department'
     | 'job_title'
     | 'joining_date'
-    | 'status';
+    | 'action';
 
 //Inventory
 export type InventorySortKey =

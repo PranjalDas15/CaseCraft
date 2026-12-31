@@ -1,3 +1,4 @@
+import Button from '@/components/ui/Button'
 import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import { useEmployee } from '@/context/EmployeeContext'
 import { formatDate, formatDateAndTime, formatedValue, getAmount } from '@/lib/actions/utils'
@@ -73,9 +74,7 @@ const SalaryDetails = ({ salaryIncrementData, handleSalaryIncrementData }: Salar
         <div className='card w-full min-h-0 h-full flex flex-col gap-3 overflow-hidden'>
             <div className='flex items-center justify-between '>
                 <FormHeading head='Salary Information' body='View current monthly and annual salary breakdowns.' icon={Landmark} />
-                <button className='cursor-pointer' onClick={() => handleSalaryIncrementData()}>
-                    <Info size={20} className='text-text-secondary hover:text-normal' />
-                </button>
+                <Button icon={salaryIncrementData ? ChevronDown : ChevronUp} label={salaryIncrementData ? 'Show less' : 'Show more'} width='200px' color='default' onClickFunc={() => handleSalaryIncrementData()} />
             </div>
 
             <div className='grid grid-cols-2 xl:grid-cols-4 gap-2'>

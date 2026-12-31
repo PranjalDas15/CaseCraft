@@ -18,6 +18,7 @@ class EmployeeStatusHistory extends Model
     public $timestamps = true;
 
     protected $fillable = [
+        'esh_id',
         'emp_id',
         'emp_status_id',
         'effective_from',

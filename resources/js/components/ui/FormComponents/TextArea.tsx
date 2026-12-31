@@ -24,7 +24,7 @@ function TextArea({ name, id, required, label, placeholder, value, error, proces
             </label>
             <textarea
                 spellCheck={false}
-                rows={rows ? rows : 4}
+                rows={rows ?? 4}
                 disabled={processing}
                 value={value ?? ''}
                 onChange={onChange}

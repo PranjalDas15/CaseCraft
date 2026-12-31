@@ -22,6 +22,7 @@ import {
 import { useEmployee } from '@/context/EmployeeContext';
 import { usePage } from '@inertiajs/react';
 import { BaseSalary, Department, JobTitle } from '@/types/tables';
+import { EPF_PERC, FIN_SAL_PERC, INS_PERC } from '@/assets/assets';
 
 interface UpdateChangesProps {
     data?: {
@@ -93,17 +94,17 @@ const UpdateChanges = ({ data }: UpdateChangesProps) => {
     // Salary breakdown - calculate only when NEW_CTC is available
     const NEW_EPF =
         NEW_CTC !== null
-            ? Number((NEW_CTC * 0.05).toFixed(2))
+            ? Number((NEW_CTC * EPF_PERC).toFixed(2))
             : null;
 
     const NEW_INSURANCE =
         NEW_CTC !== null
-            ? Number((NEW_CTC * 0.10).toFixed(2))
+            ? Number((NEW_CTC * INS_PERC).toFixed(2))
             : null;
 
     const NEW_FINAL_SAL =
         NEW_CTC !== null
-            ? Number((NEW_CTC * 0.85).toFixed(2))
+            ? Number((NEW_CTC * FIN_SAL_PERC).toFixed(2))
             : null;
 
     // Calculate overall increment only when a revision is ready

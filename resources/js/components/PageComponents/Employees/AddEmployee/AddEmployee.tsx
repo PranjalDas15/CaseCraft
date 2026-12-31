@@ -209,12 +209,12 @@ const AddEmployeeForm = () => {
 
 
             <div className='card flex justify-between'>
-                <Button label='Previous' color='text-white' key='prev-btn' icon={ArrowLeft} onClickFunc={handlePrevious} type='button' disabled={formStep === 0} />
+                <Button label='Previous' color='default' key='prev-btn' icon={ArrowLeft} onClickFunc={handlePrevious} type='button' disabled={formStep === 0} />
 
                 {formStep < STEPS.length - 1 ? (
-                    <Button label='Next' color='text-white' key='next-btn' icon={ArrowRight} onClickFunc={handleNext} type='button' />
+                    <Button label='Next' color='default' key='next-btn' icon={ArrowRight} onClickFunc={handleNext} type='button' />
                 ) : (
-                    <Button label='Add Employee' color='text-white' key='submit-btn' icon={User} type='submit' />
+                    <Button label='Add Employee' color='normal' key='submit-btn' icon={User} type='submit' />
                 )}
             </div>
         </form >

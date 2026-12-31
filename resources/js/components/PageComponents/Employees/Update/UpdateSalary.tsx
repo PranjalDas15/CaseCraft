@@ -258,6 +258,7 @@ const UpdateSalary = () => {
                                 value={data?.remark}
                                 onChange={onChangeFunction}
                                 error={errors.remark}
+                                processing={processing}
                             />
                         </div>
 
@@ -267,10 +268,10 @@ const UpdateSalary = () => {
                     </div>
                 </div>
                 <div className='card flex justify-between gap-2 w-full py-3'>
-                    <Button icon={ArrowLeft} label='Back' type='button' color='bg-primary hover:text-white' onClickFunc={() => router.visit(`/employees/${employee?.emp_id}`)} />
+                    <Button icon={ArrowLeft} processing={processing} label='Back' type='button' color='default' onClickFunc={() => router.visit(`/employees/${employee?.emp_id}`)} />
                     <div className='flex w-fit gap-2'>
-                        <Button icon={RotateCw} label='Reset' type='button' color='bg-primary hover:text-white' onClickFunc={() => { reset() }} />
-                        <Button icon={Check} label='Update' type='submit' color='text-white' />
+                        <Button icon={RotateCw} processing={processing} label='Reset' type='button' color='default' onClickFunc={() => { reset() }} />
+                        <Button icon={Check} processing={processing} loading={processing} label='Update' type='submit' color='normal' />
                     </div>
                 </div>
             </form>

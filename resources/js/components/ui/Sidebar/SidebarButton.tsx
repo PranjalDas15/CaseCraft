@@ -1,6 +1,6 @@
 import React from 'react'
 import { SidebarContent } from '@/types/types'
-import { router } from '@inertiajs/react'
+import { Link, router } from '@inertiajs/react'
 
 interface Props {
     prop: SidebarContent
@@ -8,12 +8,14 @@ interface Props {
 
 function SidebarButton({ prop }: Props) {
     return (
-        <button
+        <Link
             className='flex items-center justify-start gap-5 cursor-pointer py-2 px-3 w-full'
-            onClick={() => router.visit(prop.href)}>
+            href={prop.href}
+            prefetch
+        >
             <prop.icon size={20} />
             <p className=''>{prop.title}</p>
-        </button>
+        </Link>
     )
 }
 

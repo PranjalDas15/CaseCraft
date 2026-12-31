@@ -4,9 +4,12 @@ namespace App\Http\Middleware;
 
 use App\Models\BaseSalary;
 use App\Models\Department;
+use App\Models\Employees;
 use App\Models\EmploymentStatus;
+use App\Models\EmploymentType;
 use App\Models\JobTitle;
 use App\Models\Role;
+use App\Models\TransactionType;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,12 +66,11 @@ class HandleInertiaRequests extends Middleware
                         'last_login_at' => $user->last_login_at,
                         'role' => $user->role,
                         'employee' => $user->employee,
-                        'banking' => $user->employee->banking,
-                        'documents' => $user->employee->documents,
-                        'employment' => $user->employee->employment,
-                        'salary' => $user->employee->empSalaries,
-                        'increments' => $user->employee->empSalaries->increments,
-
+                        'banking' => $user->employee?->banking,
+                        'documents' => $user->employee?->documents,
+                        'employment' => $user->employee?->employment,
+                        'salary' => $user->employee?->empSalaries,
+                        'increments' => $user->employee?->empSalaries?->increments,
                     ]
                     : null,
             ],
@@ -82,7 +84,15 @@ class HandleInertiaRequests extends Middleware
 
                 'employeeStatuses' => fn () => EmploymentStatus::get(),
 
+                'employementTypes' => fn () => EmploymentType::get(),
+
                 'roles' => fn () => Role::get(),
+
+                'transaction_types' => fn () => TransactionType::get(),
+
+                'employees' => fn () => Employees::with([
+                    'employment',
+                ])->get(),
             ],
 
         ];

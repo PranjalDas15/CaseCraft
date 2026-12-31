@@ -47,27 +47,15 @@ const Overview = () => {
         }
     ]
     return (
-        <div className='col-span-4 rounded-xl w-full h-full flex flex-col gap-3'>
-
-            <div className='w-full h-full grid grid-cols-1 2xl:grid-cols-2 gap-3'>
-                {INFO_PANEL.map((info, index) => (
-                    <div key={index} className={`w-full p-3 bg-secondary border border-border rounded-xl space-y-1`}>
-                        <FormHeading head={info.head} icon={info.icon} />
-                        <DisplayData display={info.items} />
-                    </div>
-                ))}
-            </div>
-            <div className='h-fit bg-secondary p-3 border border-border rounded-xl'>
-                <FormHeading classname='border-b border-border' head={EMP_DETAILS.sub_head5.head} icon={EMP_DETAILS.sub_head5.icon} />
-                <div className='grid grid-cols-2 py-2'>
-                    <div className='flex gap-3'>
-                        <h3 className='text-nowrap font-bold text-[14px]'>Created At</h3>
-                        <p className='text-text-secondary text-[14px]'>{formatDateAndTime(employee?.created_at)}</p>
-                    </div>
-                    <div className='flex gap-3'>
-                        <h3 className='text-nowrap font-bold text-[14px]'>Updated At</h3>
-                        <p className='text-text-secondary text-[14px]'>{formatDateAndTime(employee?.updated_at)}</p>
-                    </div>
+        <div className='relative w-full h-full flex flex-col rounded-xl  gap-3'>
+            <div className='flex flex-col'>
+                <div className='w-full h-full grid grid-cols-1 2xl:grid-cols-2 gap-3'>
+                    {INFO_PANEL.map((info, index) => (
+                        <div key={index} className={`w-full p-3 bg-secondary border border-border rounded-xl flex flex-col gap-1`}>
+                            <FormHeading head={info.head} icon={info.icon} />
+                            <DisplayData display={info.items} />
+                        </div>
+                    ))}
                 </div>
             </div>
         </div>

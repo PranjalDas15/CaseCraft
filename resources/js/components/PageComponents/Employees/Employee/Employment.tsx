@@ -1,5 +1,5 @@
 import FormHeading from '@/components/ui/FormComponents/FormHeading'
-import { formatDate, formatedValue } from '@/lib/actions/utils'
+import { formatDate, formatedValue, getFullName } from '@/lib/actions/utils'
 import { Employees, Salary } from '@/types/tables'
 import { BriefcaseBusiness, User, Users } from 'lucide-react'
 import DisplayData from './DisplayData'
@@ -13,10 +13,11 @@ const Employment = () => {
         { head: "Employee Status", data: employee?.employment?.emp_status?.emp_status ?? "" },
         { head: "Department", data: employee?.employment?.job_title?.department?.dept_name ?? "" },
         { head: "Job Title", data: employee?.employment?.job_title?.job_title ?? "" },
-        { head: "Reporting To", data: formatedValue(employee?.employment?.reporting_manager ?? "") },
+        { head: "Reporting To", data: getFullName(employee?.employment?.manager?.first_name, employee?.employment?.manager?.last_name) ?? "" },
         { head: "Employment Type", data: formatedValue(employee?.employment?.emp_type?.emp_type ?? "") },
         { head: "Work Location", data: formatedValue(employee?.employment?.work_location) },
     ]
+
     const JOB_INFO = [
         { head: "Job Title Id", data: employee?.employment?.job_title_id ?? "" },
         { head: "Job Title", data: employee?.employment?.job_title?.job_title ?? "" },

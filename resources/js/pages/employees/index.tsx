@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { router } from '@inertiajs/react';
-import UtilityBar from '@/components/PageComponents/Employees/UtilityBar';
+import { Link, router, usePage } from '@inertiajs/react';
+// import UtilityBar from '@/components/PageComponents/Employees/UtilityBar';
 import Table from '@/components/ui/Table';
-import { EmployeesSortKey, PaginationLink } from '@/types/types';
+import { EmployeesSortKey, FilterGroup, InertiaProps, PaginationLink } from '@/types/types';
 import { formatDate } from '@/lib/actions/utils';
 import StatusCrumb from '@/components/PageComponents/Employees/Employee/StatusCrumb';
+import UtilityBar from '@/components/ui/UtitlityBar';
+import { ArrowRight, UserPlus } from 'lucide-react';
+import { WORK_LOCATION_OPTIONS } from '@/assets/assets';
 
 interface Employees {
     emp_id: string;
@@ -41,7 +44,7 @@ interface Props {
 
 const Index = ({ employees, filters }: Props) => {
     const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
-
+    const { appData } = usePage<InertiaProps>().props;
     const sort = filters.sort as EmployeesSortKey;
     const direction = filters.direction;
     const tableHead: {
@@ -54,12 +57,49 @@ const Index = ({ employees, filters }: Props) => {
             { label: 'Department', key: 'department' },
             { label: 'Job Title', key: 'job_title' },
             { label: 'Joining Date', key: 'joining_date' },
-            { label: 'Status', key: 'status' },
+            { label: 'Action', key: 'action' },
         ];
 
-    const onClickFunc = (emp_id: string) => {
-        router.visit(`/employees/${emp_id}`);
-    };
+    const filterList: FilterGroup[] = [
+        {
+            label: "Department",
+            key: "department",
+            type: "checkbox",
+            options: appData.departments.map((dept) => ({
+                label: dept.dept_name,
+                value: dept.dept_id
+            }))
+        },
+        {
+            label: "Job Title",
+            key: "material",
+            type: "checkbox",
+            options: appData.jobTitles.map((job) =>
+            ({
+                label: job.job_title,
+                value: job.job_title_id
+            })
+            )
+        },
+        {
+            label: "Work Location",
+            key: "work_location",
+            type: "checkbox",
+            options: WORK_LOCATION_OPTIONS.map((opt) => ({
+                label: opt.name,
+                value: opt.value
+            }))
+        },
+        {
+            label: "Employment Type",
+            key: "emp_type",
+            type: "checkbox",
+            options: appData.employementTypes.map((type) => ({
+                label: type.emp_type,
+                value: type.emp_type_id
+            }))
+        },
+    ]
 
     const handleSort = (key: EmployeesSortKey) => {
         const nextDirection =
@@ -84,8 +124,14 @@ const Index = ({ employees, filters }: Props) => {
     return (
         <div className="relative flex flex-col gap-3 h-full w-full overflow-hidden">
             <UtilityBar
+                buttonIcon={UserPlus}
+                buttonLabel='Add Employee'
+                buttonRoute='/employees/add_employee'
                 searchTerm={searchTerm}
                 onSearchChange={setSearchTerm}
+                utilityName='Employees'
+                utilityRoute='/employees'
+                filterList={filterList}
             />
 
             <Table<Employees, EmployeesSortKey>
@@ -96,8 +142,6 @@ const Index = ({ employees, filters }: Props) => {
                 direction={direction}
                 tableHead={tableHead}
                 handleSort={handleSort}
-                onClickFunc={onClickFunc}
-                rowKey={(emp) => emp.emp_id}
                 emptyMessage="No employees found."
 
                 renderRow={(emp, index) => (
@@ -126,8 +170,15 @@ const Index = ({ employees, filters }: Props) => {
                                 : 'N/A'}
                         </td>
 
-                        <td className="place-items-center">
-                            <StatusCrumb status={emp.employment?.emp_status?.emp_status ?? 'Not Provided'} />
+                        <td className="place-items-center group-hover:text-white">
+                            <Link
+                                href={`/employees/${emp.emp_id}`}
+                                prefetch
+                                className='flex gap-1 text-normal group-hover:text-white'
+                            >
+                                <p>Visit</p>
+                                <ArrowRight />
+                            </Link>
                         </td>
                     </>
                 )}

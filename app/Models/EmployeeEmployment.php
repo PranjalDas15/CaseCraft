@@ -26,6 +26,8 @@ class EmployeeEmployment extends Model
         'probation_end_date',
         'notice_start_date',
         'notice_end_date',
+        'suspension_start_date',
+        'suspension_end_date',
     ];
 
     protected function casts(): array
@@ -39,6 +41,8 @@ class EmployeeEmployment extends Model
             'probation_end_date' => 'date',
             'notice_start_date' => 'date',
             'notice_end_date' => 'date',
+            'suspension_start_date' => 'date',
+            'suspension_end_date' => 'date',
         ];
     }
 

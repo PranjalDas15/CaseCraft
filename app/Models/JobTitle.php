@@ -19,7 +19,7 @@ class JobTitle extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'job_title_id', 'dept_id', 'job_title', 'job_desc',
+        'job_title_id', 'dept_id', 'job_title', 'reporting_manager', 'job_desc',
     ];
 
     public function department(): BelongsTo

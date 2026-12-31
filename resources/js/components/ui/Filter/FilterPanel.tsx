@@ -76,22 +76,21 @@ const FilterPanel = ({
                 max-h-[700px] bg-secondary border border-border rounded-xl shadow-xl
                 flex flex-col overflow-hidden
                 ${isOpen
-                    ? 'pointer-events-auto translate-x-0'
-                    : 'pointer-events-none translate-x-[600px]'
+                    ? 'pointer-events-auto translate-y-0 opacity-100'
+                    : 'pointer-events-none -translate-y-3 opacity-0'
                 }
                 transition-all transition-setting-1 z-999`}
         >
             {/* Header */}
             <div className="flex items-center gap-3 p-5 border-b border-border">
                 <SlidersHorizontal size={20} />
-
                 <h2 className="font-semibold text-text-primary">
                     Filters
                 </h2>
             </div>
 
             {/* Filter Options */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-6">
+            <div className="flex-1 overflow-y-auto p-5 space-y-6 custom-scrollbar">
                 {filterList.map((list) => (
                     <div key={list.key} className="space-y-3">
                         <h3 className="text-sm font-semibold text-text-primary">
@@ -194,7 +193,7 @@ const FilterPanel = ({
                     label="Reset"
                     icon={RotateCcw}
                     onClickFunc={handleReset}
-                    color="border-transparent bg-transparent text-normal hover:bg-transparent hover:text-normal-hover active:text-normal-clicked active:bg-transparent"
+                    color="default"
                 />
 
                 <Button
@@ -202,7 +201,7 @@ const FilterPanel = ({
                     label="Apply Filters"
                     icon={Filter}
                     onClickFunc={handleApply}
-                    color="text-white"
+                    color="normal"
                 />
             </div>
         </div>

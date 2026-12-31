@@ -30,6 +30,7 @@ export interface JobTitle {
     job_title_id: string;
     dept_id: string;
     job_title: string;
+    reporting_manager: boolean;
     job_desc: string;
     created_at: string | Date;
     updated_at: string | Date;
@@ -42,6 +43,8 @@ export interface Employees {
     emp_id: string;
     emp_image: string | null;
     emp_image_url?: string | null;
+    emp_image_size: number | null;
+    emp_image_extension: string | null;
     emp_image_uploaded_at?: string;
 
     first_name: string;
@@ -95,6 +98,8 @@ export interface EmployeesEmployment {
     notice_end_date: string | Date | null;
     leave_start_date: string | Date | null;
     leave_end_date: string | Date | null;
+    suspension_start_date: string | Date | null;
+    suspension_end_date: string | Date | null;
 
     created_at: string | Date;
     updated_at: string | Date;
@@ -102,6 +107,7 @@ export interface EmployeesEmployment {
     job_title?: JobTitle;
     emp_status?: EmploymentStatus;
     employee?: Employees;
+    reportingManager?: Employees;
     manager?: Employees;
     emp_type?: EmploymentType
 }

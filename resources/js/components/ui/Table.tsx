@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
 import Pagination from './Pagination';
+import { Link } from '@inertiajs/react';
 
 interface PaginationLink {
     url: string | null;
@@ -17,10 +18,7 @@ interface Props<TData, TSortKey extends string> {
         key: TSortKey | null;
     }[];
     handleSort: (key: TSortKey) => void;
-    onClickFunc: (key: string) => void;
     direction: 'asc' | 'desc';
-
-    rowKey: (row: TData) => string;
     renderRow: (row: TData, index: number) => React.ReactNode;
     emptyMessage?: string;
 }
@@ -31,14 +29,12 @@ const Table = <TData, TSortKey extends string>({
     tableHead,
     sort,
     direction,
-    onClickFunc,
     handleSort,
-    rowKey,
     renderRow,
     emptyMessage = 'No records found.',
 }: Props<TData, TSortKey>) => {
     return (
-        <div className="w-full min-w-0 h-[90%] p-3 sm:p-4 overflow-auto flex flex-col justify-between items-center bg-secondary rounded-xl border border-border">
+        <div className="w-full min-w-0 h-[90%] p-3 sm:p-4 overflow-auto flex flex-col justify-between items-center bg-secondary rounded-xl border border-border custom-scrollbar">
             <div className="w-full min-w-0 flex-1 overflow-x-auto overflow-y-auto">
                 <table className="w-full min-w-0 rounded-xl bg-table-primary/50 border-collapse overflow-hidden">
                     <thead>
@@ -81,12 +77,11 @@ const Table = <TData, TSortKey extends string>({
                         {data.length > 0 ? (
                             data.map((row, index) => (
                                 <tr
-                                    key={rowKey(row)}
-                                    onClick={() => onClickFunc(rowKey(row))}
+                                    key={index}
                                     className={`hover:bg-normal hover:text-white text-nowrap ${index !== data.length - 1
                                         ? 'border-b border-border'
                                         : 'border-none'
-                                        } rounded-xl overflow-hidden cursor-pointer text-center`}
+                                        } rounded-xl overflow-hidden text-center group`}
                                 >
                                     {renderRow(row, index)}
                                 </tr>
