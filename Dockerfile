@@ -1,29 +1,18 @@
 
-# ==========================================
-# STAGE 1: Build React / Vite assets
-# ==========================================
-FROM node:22-alpine AS frontend
-
-WORKDIR /app
-
-COPY package*.json ./
-RUN npm ci
-
-COPY . .
-RUN npm run build
-
-# ==========================================
-# STAGE 2: Laravel + PHP + Apache
-# ==========================================
 FROM php:8.3-apache AS production
 
 WORKDIR /var/www/html
 
-# Install system dependencies
+# ==========================================
+# 1. Install PHP and system dependencies
+# ==========================================
+
 RUN apt-get update && apt-get install -y \
     ca-certificates \
+    curl \
     git \
     unzip \
+    gnupg \
     libzip-dev \
     libicu-dev \
     libpng-dev \
@@ -38,36 +27,58 @@ RUN apt-get update && apt-get install -y \
         intl \
         gd \
         zip \
-        opcache \
-    && rm -rf /var/lib/apt/lists/*
+        opcache
 
-# Install Composer
+# ==========================================
+# 2. Install Node.js 22 and npm
+# ==========================================
+
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs \
+    && node --version \
+    && npm --version
+
+# ==========================================
+# 3. Install Composer
+# ==========================================
+
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Enable Apache modules
-RUN a2enmod rewrite headers
+# ==========================================
+# 4. Copy Laravel application
+# ==========================================
 
-# Copy Laravel application
 COPY . .
 
-# Install production dependencies
+# ==========================================
+# 5. Install PHP dependencies
+# ==========================================
+
 RUN composer install \
     --no-dev \
     --no-interaction \
     --prefer-dist \
     --optimize-autoloader
 
-# Copy compiled React assets
-COPY --from=frontend /app/public/build ./public/build
+# ==========================================
+# 6. Build frontend assets
+# ==========================================
 
-# Configure Apache document root
+RUN npm ci
+RUN npm run build
+
+# ==========================================
+# 7. Configure Apache
+# ==========================================
+
+RUN a2enmod rewrite headers
+
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
 RUN sed -ri \
     -e 's!/var/www/html!/var/www/html/public!g' \
     /etc/apache2/sites-available/000-default.conf
 
-# Configure Apache to use Render's port
 RUN sed -ri 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
     && sed -ri 's/<VirtualHost \*:80>/<VirtualHost *:10000>/' \
     /etc/apache2/sites-available/000-default.conf
@@ -80,12 +91,13 @@ RUN printf '%s\n' \
     > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel
 
-# Laravel writable directories
-RUN chown -R www-data:www-data \
-    storage bootstrap/cache \
+# ==========================================
+# 8. Laravel permissions and PHP config
+# ==========================================
+
+RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-# PHP production configuration
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 EXPOSE 10000
