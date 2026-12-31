@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { router } from '@inertiajs/react';
-import { UserPlus, SlidersHorizontal } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 
 import Button from '@/components/ui/Button';
 import SearchBox from '@/components/ui/SearchBox';
@@ -97,7 +97,7 @@ const InventoryUtilityBar = ({
                 <Button
                     label="Add Stock"
                     icon={UserPlus}
-                    color="text-white"
+                    color="default"
                     onClickFunc={() =>
                         router.visit('/inventory/add_stock')
                     }

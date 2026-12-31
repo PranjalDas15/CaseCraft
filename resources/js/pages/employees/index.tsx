@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
-// import UtilityBar from '@/components/PageComponents/Employees/UtilityBar';
 import Table from '@/components/ui/Table';
 import { EmployeesSortKey, FilterGroup, InertiaProps, PaginationLink } from '@/types/types';
 import { formatDate } from '@/lib/actions/utils';
-import StatusCrumb from '@/components/PageComponents/Employees/Employee/StatusCrumb';
 import UtilityBar from '@/components/ui/UtitlityBar';
 import { ArrowRight, UserPlus } from 'lucide-react';
 import { WORK_LOCATION_OPTIONS } from '@/assets/assets';

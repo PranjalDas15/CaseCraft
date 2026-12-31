@@ -1,6 +1,4 @@
 import LineChartTab from '@/components/PageComponents/Dashboard/LineChartTab'
-import Table from '@/components/PageComponents/Dashboard/Table'
-import { CURRENCY } from '@/lib/assets'
 import { Employees, Inventory, Product } from '@/types/tables'
 import PieChart from '@/components/PageComponents/Dashboard/PieChart'
 import Stats from '@/components/PageComponents/Dashboard/Stats'

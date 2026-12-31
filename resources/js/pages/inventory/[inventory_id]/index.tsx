@@ -1,5 +1,4 @@
 import { Inventory } from '@/types/tables'
-import React from 'react'
 
 interface Props {
     inventory: Inventory

@@ -1,5 +1,4 @@
 import { EMP_DETAILS } from '@/assets/assets'
-import { Employees, Salary, SalaryIncrement } from '@/types/tables'
 import { Briefcase, FileText, Info, Landmark, LayoutDashboard } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import Overview from './Overview'

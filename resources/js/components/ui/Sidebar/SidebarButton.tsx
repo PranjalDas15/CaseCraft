@@ -1,6 +1,5 @@
-import React from 'react'
 import { SidebarContent } from '@/types/types'
-import { Link, router } from '@inertiajs/react'
+import { Link } from '@inertiajs/react'
 
 interface Props {
     prop: SidebarContent

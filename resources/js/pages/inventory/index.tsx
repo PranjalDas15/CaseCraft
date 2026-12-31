@@ -2,9 +2,8 @@ import Table from '@/components/ui/Table';
 import { CURRENCY } from '@/lib/assets';
 import { useState } from 'react';
 import { router } from '@inertiajs/react';
-import InventoryUtilityBar from '@/components/PageComponents/Inventory/InventoryUtilityBar';
 import { FilterGroup, InventorySortKey, PaginationLink } from '@/types/types';
-import { Inventory, Material, Phone } from '@/types/tables';
+import { Inventory, Material } from '@/types/tables';
 import UtilityBar from '@/components/ui/UtitlityBar';
 import { PackagePlus } from 'lucide-react';
 
@@ -136,8 +135,6 @@ const Index = ({ inventory, filters, phones, materials }: Props) => {
                 direction={direction}
                 tableHead={tableHead}
                 handleSort={handleSort}
-                onClickFunc={onClickFunc}
-                rowKey={(item) => item.inventory_id}
                 emptyMessage="No inventory found."
                 renderRow={(item, index) => {
                     const productName = [

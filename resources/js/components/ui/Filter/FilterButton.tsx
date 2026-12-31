@@ -1,4 +1,4 @@
-import { ChevronDown, Filter, SlidersHorizontal } from 'lucide-react'
+import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 
 interface FilterButtonProps {
     isOpen: boolean

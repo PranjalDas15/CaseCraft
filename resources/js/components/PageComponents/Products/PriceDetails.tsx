@@ -1,8 +1,6 @@
 import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import { CURRENCY } from '@/lib/assets'
 import { IndianRupee } from 'lucide-react'
-import React from 'react'
-
 const PriceDetails = () => {
     return (
         <div className='h-fit w-full bg-secondary rounded-xl'>

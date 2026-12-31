@@ -1,11 +1,10 @@
 import BlankData from '@/components/ui/BlankData';
 import Button from '@/components/ui/Button';
 import { formatDate, getFullName } from '@/lib/actions/utils';
-import { Employees } from '@/types/tables'
 import { Briefcase, BriefcaseBusiness, Building, Copy, IdCard, Pen, ReceiptIndianRupee } from 'lucide-react';
 import StatusCrumb from './StatusCrumb';
 import { toast } from 'react-toastify';
-import { Link, router } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import ProfilePicture from './ProfilePicture';
 import { useEmployee } from '@/context/EmployeeContext';
 

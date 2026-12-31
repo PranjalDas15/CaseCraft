@@ -1,11 +1,10 @@
-import ProductsUtilityBar from "@/components/PageComponents/Products/ProductsUtilityBar";
 import Table from "@/components/ui/Table";
 import UtilityBar from "@/components/ui/UtitlityBar";
 import { CURRENCY } from "@/lib/assets";
-import { Material, Phone, Product } from "@/types/tables";
+import { Material, Product } from "@/types/tables";
 import { FilterGroup, PaginationLink, ProductsSortKey } from "@/types/types";
 import { router } from '@inertiajs/react';
-import { PackagePlus, User2Icon, UserPlus } from "lucide-react";
+import { PackagePlus } from "lucide-react";
 import { useState } from "react";
 
 interface Props {

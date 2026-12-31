@@ -1,7 +1,6 @@
 import { EMP_DETAILS } from '@/assets/assets';
 import FormHeading from '@/components/ui/FormComponents/FormHeading';
-import { formatDate, formatDateAndTime, formatedValue, getAge, getFullName } from '@/lib/actions/utils';
-import { Employees, Salary } from '@/types/tables';
+import { formatDate, formatedValue, getAge, getFullName } from '@/lib/actions/utils';
 import DisplayData from './DisplayData';
 import { useEmployee } from '@/context/EmployeeContext';
 

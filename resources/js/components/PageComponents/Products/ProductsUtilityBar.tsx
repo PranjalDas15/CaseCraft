@@ -107,7 +107,7 @@ const ProductsUtilityBar = ({
                 <Button
                     label={buttonLabel}
                     icon={buttonIcon}
-                    color="text-white"
+                    color="normal"
                     onClickFunc={() =>
                         router.visit(`/products/${link}`)
                     }

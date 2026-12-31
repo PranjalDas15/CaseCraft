@@ -1,6 +1,4 @@
-import BriefCard from '@/components/PageComponents/Employees/Employee/BriefCard'
 import Employee from '@/components/PageComponents/Employees/Employee/Employee'
-import EmployeeProfile from '@/components/PageComponents/Employees/Employee/EmployeeProfile'
 import { Employees, Salary, SalaryIncrement } from '@/types/tables'
 
 interface EmployeeProps {

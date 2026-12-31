@@ -1,6 +1,6 @@
 
 import AddEmployee from '@/components/PageComponents/Employees/AddEmployee/AddEmployee'
-import { BaseSalary, Department, EmploymentStatus, EmploymentType, JobTitle, Salary } from '@/types/tables'
+import { BaseSalary, Department, EmploymentStatus, EmploymentType, JobTitle } from '@/types/tables'
 
 interface AddEmployeeProps {
     base_salaries: BaseSalary[]

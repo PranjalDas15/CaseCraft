@@ -1,4 +1,3 @@
-import React from 'react'
 import { CURRENCY } from '../../../lib/assets'
 
 interface TextsProps {

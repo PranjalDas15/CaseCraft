@@ -1,5 +1,5 @@
 import Error from './Error'
-import { Asterisk, LucideIcon } from 'lucide-react'
+import { Asterisk } from 'lucide-react'
 
 interface TextAreaProps {
     name?: string

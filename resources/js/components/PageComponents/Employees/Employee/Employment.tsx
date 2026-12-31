@@ -1,6 +1,5 @@
 import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import { formatDate, formatedValue, getFullName } from '@/lib/actions/utils'
-import { Employees, Salary } from '@/types/tables'
 import { BriefcaseBusiness, User, Users } from 'lucide-react'
 import DisplayData from './DisplayData'
 import { useEmployee } from '@/context/EmployeeContext'

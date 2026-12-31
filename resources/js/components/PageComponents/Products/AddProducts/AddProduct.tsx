@@ -2,10 +2,9 @@ import FormHeading from '@/components/ui/FormComponents/FormHeading';
 import Input from '@/components/ui/FormComponents/Input';
 import Select from '@/components/ui/FormComponents/Select';
 import TextArea from '@/components/ui/FormComponents/TextArea';
-import { Material, Phone, Product } from '@/types/tables'
-import { ClipboardList, CloudLightning, CloudOff, Image, ImagePlus, Images, IndianRupee, Layers, Package, PackagePlus, Palette, Percent, PhoneIcon, PiIcon, Plus, ReceiptIndianRupee, Shapes, Smartphone, X } from 'lucide-react';
+import { Material, Phone } from '@/types/tables'
+import { ClipboardList, ImagePlus, Images, IndianRupee, Package, PackagePlus, Palette, Percent, Plus, ReceiptIndianRupee, Shapes, Smartphone, X } from 'lucide-react';
 import React from 'react'
-import PriceDetails from './PriceDetails';
 import { CURRENCY } from '@/lib/assets';
 import Button from '@/components/ui/Button';
 import { router, useForm } from '@inertiajs/react';
@@ -110,9 +109,9 @@ const AddProduct = ({ materials, phones }: AddProductProps) => {
                     <div className='grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3 gap-3'>
                         <Input className='sm:col-span-2 lg:col-span-3 xl:col-span-2 2xl:col-span-3' icon={Package} label='Product Name' placeholder='Enter Product Name' name='product_name' id='product_name' value={data?.product_name} onChange={onChangeFunction} error={errors?.product_name} required />
                         <TextArea className='sm:col-span-2 lg:col-span-3 xl:col-span-2 2xl:col-span-3' label='Product Description' name='product_desc' id='product_desc' value={data?.product_desc} onChange={onChangeFunction} error={errors?.product_desc} rows={6} placeholder='Enter Product Description' required />
-                        <Select icon={Palette} options={colorsOptions} label='Color' defaultValue='Select Color' name='color' id='color' value={data?.color} onChange={onChangeFunction} error={errors?.color} required />
-                        <Select icon={Shapes} options={materialOptions} label='Material' defaultValue='Select Material' name='material_id' id='material_id' value={data?.material_id} onChange={onChangeFunction} error={errors?.material_id} required />
-                        <Select icon={Smartphone} options={phoneOptions} label='Phone' defaultValue='Select Phone' name='phone_id' id='phone_id' value={data?.phone_id} onChange={onChangeFunction} error={errors?.phone_id} required />
+                        {/* <Select icon={Palette} options={colorsOptions} label='Color' defaultValue='Select Color' name='color' value={data?.color} onChange={onChangeFunction} error={errors?.color} required />
+                        <Select icon={Shapes} options={materialOptions} label='Material' defaultValue='Select Material' name='material_id' value={data?.material_id} onChange={onChangeFunction} error={errors?.material_id} required />
+                        <Select icon={Smartphone} options={phoneOptions} label='Phone' defaultValue='Select Phone' name='phone_id' value={data?.phone_id} onChange={onChangeFunction} error={errors?.phone_id} required /> */}
                     </div>
                     <FormHeading head='Product Pricing' icon={IndianRupee} body='Set the product cost, retail price and applicable discount.' />
                     <div className='grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3 gap-3'>
@@ -234,8 +233,8 @@ const AddProduct = ({ materials, phones }: AddProductProps) => {
                 </div>
             </div>
             <div className='col-span-3 bg-secondary p-4 rounded-xl border border-border flex justify-center md:justify-end items-center gap-3'>
-                <Button label='Add Product' color='text-white' icon={PackagePlus} type='submit' />
-                <Button label='Cancel' color='bg-transparent hover:text-white' icon={X} onClickFunc={() => router.visit('/products')} />
+                <Button label='Add Product' color='normal' icon={PackagePlus} type='submit' />
+                <Button label='Cancel' color='default' icon={X} onClickFunc={() => router.visit('/products')} />
             </div>
         </form>
     )

@@ -1,6 +1,5 @@
-import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import { CURRENCY } from '@/lib/assets'
-import { BadgeIndianRupee, Calculator, Info, LucideIcon } from 'lucide-react'
+import { Calculator, Info, LucideIcon } from 'lucide-react'
 
 
 

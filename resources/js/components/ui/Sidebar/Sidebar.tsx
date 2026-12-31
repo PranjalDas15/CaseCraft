@@ -4,19 +4,15 @@ import { usePage } from '@inertiajs/react'
 import Footer from './Footer'
 import { assets } from '@/assets/assets'
 import {
-    Briefcase,
     ChartNoAxesCombined,
-    IndianRupee,
     LayoutDashboard,
     Package,
     ShieldIcon,
     ShoppingCart,
     TimerReset,
     Truck,
-    User2,
     Users,
     Wallet,
-    Wallet2,
     Warehouse,
 } from 'lucide-react'
 

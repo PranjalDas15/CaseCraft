@@ -3,7 +3,6 @@ import FormHeading from '@/components/ui/FormComponents/FormHeading'
 import { useEmployee } from '@/context/EmployeeContext'
 import { formatDate, formatDateAndTime, formatedValue, getAmount } from '@/lib/actions/utils'
 import { CURRENCY } from '@/lib/assets'
-import { Salary } from '@/types/tables'
 import { ChevronDown, ChevronRight, ChevronUp, HeartPulse, Info, Landmark, RotateCw, Shield, Slash, TrendingUp, Wallet, Wallet2, X } from 'lucide-react'
 import { useState } from 'react'
 

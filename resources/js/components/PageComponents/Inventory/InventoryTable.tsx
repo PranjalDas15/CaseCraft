@@ -18,8 +18,6 @@ const InventoryTable = ({ inventory }: InvTableProps) => {
     ]
 
 
-    console.log(inventory)
-
     return (
         <div className="p-3">
             <table className='w-full min-w-[1100px] rounded-xl bg-table-primary/50 border-collapse overflow-hidden'>

@@ -1,6 +1,5 @@
 import BlankData from '@/components/ui/BlankData'
 import { formatedValue } from '@/lib/actions/utils'
-import React from 'react'
 import StatusCrumb from './StatusCrumb'
 interface DisplayProp {
     display: {

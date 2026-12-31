@@ -1,4 +1,4 @@
-import AddProduct from "@/components/PageComponents/Products/AddProduct";
+import AddProduct from "@/components/PageComponents/Products/AddProducts/AddProduct";
 import { Material, Phone } from "@/types/tables";
 interface Props {
     materials: Material[];
